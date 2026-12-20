@@ -10,6 +10,7 @@
 <meta name="robots" content="index, follow">
 <meta name="geo.region" content="KR-26">
 <meta name="geo.placename" content="부산 사하구 괴정동">
+<meta name="theme-color" content="#141518">
 <link rel="canonical" href="https://mathmonster8.github.io/">
 <link rel="icon" type="image/jpeg" href="logo-official.jpg">
 <link rel="apple-touch-icon" href="logo-official.jpg">
@@ -54,801 +55,1825 @@
   "hasMap": "https://map.naver.com/p/entry/place/2035613764"
 }
 </script>
-<style>
-/*
-  Three things this page could be:
-  1. Monster Academy's actual brand identity: deep charcoal (#2B2B2B / #1B1C1E), signature Monster Yellow (#F6C316), and crisp warm paper (#FAF9F5).
-  2. A forest-green chalkboard.
-  3. A sky-blue workbook.
 
-  Chosen: Monster Academy's signature Charcoal (#2B2B2B) + Monster Yellow (#F6C316) + Crisp Warm Ivory (#FAF9F5).
-  Seamless integration with the real academy logo (logo-real.jpg) in the top bar and footer, paired with warm editorial classroom photography (hero-study.png, coaching.png).
-*/
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700;800&display=swap">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* ============================================================
+   몬스터영수학원 — Premium Editorial Redesign
+   Palette: Deep Charcoal (#141518 / #1E2024) · Warm Ivory (#F8F7F3) · Monster Gold (#F6C316)
+   Type: Hahmlet (editorial display serif) + Pretendard (clean sans)
+   ============================================================ */
 
 :root {
-  --charcoal: #2B2B2B;
-  --charcoal-deep: #191A1C;
-  --paper: #FAF9F5;
+  --ink: #141518;
+  --ink-deep: #0B0C0E;
+  --ink-soft: #1E2024;
+  --ink-line: rgba(255, 255, 255, 0.10);
+  --paper: #F8F7F3;
+  --paper-2: #F1EFE8;
+  --paper-3: #E9E6DC;
   --card: #FFFFFF;
-  --tint: #F1EFE8;
-  --ink: #18191B;
-  --muted: #5A5D64;
-  --yellow: #F6C316;
-  --yellow-soft: rgba(246, 195, 22, 0.16);
-  --yellow-ink: #8C6800;
-  --chalk: #FAF9F5;
-  --chalk-muted: rgba(250, 249, 245, 0.78);
-  --border: #E5E1D6;
-  --radius: 18px;
-  --shadow: 0 10px 30px rgba(24, 25, 27, 0.06);
+  --text: #17181B;
+  --text-soft: #3C3F45;
+  --muted: #5C5F66;
+  --muted-dark: rgba(245, 244, 239, 0.68);
+  --on-dark: #F5F4EF;
+  --gold: #F6C316;
+  --gold-bright: #FFD84D;
+  --gold-ink: #7E5E00;
+  --gold-tint: rgba(246, 195, 22, 0.16);
+  --line: rgba(23, 24, 27, 0.10);
+  --line-strong: rgba(23, 24, 27, 0.16);
+  --display: "Hahmlet", "Nanum Myeongjo", Georgia, serif;
+  --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --shadow-card: 0 1px 2px rgba(20, 21, 24, 0.04), 0 24px 60px -36px rgba(20, 21, 24, 0.30);
+  --shadow-card-hover: 0 2px 4px rgba(20, 21, 24, 0.05), 0 34px 70px -32px rgba(20, 21, 24, 0.38);
+  --ease: cubic-bezier(0.22, 0.7, 0.22, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121315;
-    --card: #1B1C1F;
-    --tint: #232529;
-    --ink: #F3F4F6;
-    --muted: #A4A8B0;
-    --yellow-ink: #F6C316;
-    --border: #2D3036;
-    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-  }
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 92px;
 }
 
 body {
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  font-family: var(--sans);
   background: var(--paper);
-  color: var(--ink);
-  line-height: 1.65;
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  padding-bottom: calc(78px + env(safe-area-inset-bottom));
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; color: inherit; }
+ul, ol { list-style: none; }
+dt, dd { margin: 0; }
 
-img {
-  display: block;
-  max-width: 100%;
-}
+h1, h2, h3, h4, p, li, dd, dt { word-break: keep-all; overflow-wrap: anywhere; }
+
+::selection { background: var(--gold); color: #141518; }
 
 .wrap {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 20px;
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
 }
 
-/* Header matching logo-real.jpg (#2B2B2B) */
-.topbar {
-  background: var(--charcoal);
-  color: var(--chalk);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  position: sticky;
-  top: 0;
-  z-index: 30;
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 200;
+  background: var(--gold);
+  color: #141518;
+  font-weight: 800;
+  padding: 12px 18px;
+  border-radius: 12px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 12px; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-.topbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: 64px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.brand-logo {
-  height: 40px;
-  width: auto;
-  object-fit: contain;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  overflow-x: auto;
-  min-width: 0;
-}
-
-.nav-links a {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--chalk-muted);
-  padding: 8px 11px;
-  border-radius: 8px;
-  white-space: nowrap;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.nav-links a:hover {
-  color: var(--yellow);
-  background: rgba(255, 255, 255, 0.07);
-}
-
-/* Hero */
-.hero {
-  background:
-    radial-gradient(circle at 85% 18%, rgba(246, 195, 22, 0.16), transparent 44%),
-    linear-gradient(155deg, var(--charcoal) 0%, var(--charcoal-deep) 100%);
-  color: var(--chalk);
-  padding: 40px 0 48px;
-}
-
-.hero-grid {
-  display: grid;
-  gap: 28px;
-}
-
-@media (min-width: 780px) {
-  .hero {
-    padding: 64px 0 72px;
-  }
-  .hero-grid {
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: 40px;
-  }
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(246, 195, 22, 0.14);
-  border: 1px solid rgba(246, 195, 22, 0.45);
-  color: var(--yellow);
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 6px 13px;
-  border-radius: 999px;
-  margin-bottom: 18px;
-}
-
-.hero h1 {
-  font-family: "Hahmlet", "Pretendard", serif;
-  font-size: clamp(28px, 5vw, 42px);
-  line-height: 1.26;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 16px;
-}
-
-.hero h1 em {
-  font-style: normal;
-  color: var(--yellow);
-}
-
-.hero-desc {
-  font-size: 15.5px;
-  color: var(--chalk-muted);
-  margin-bottom: 26px;
-  max-width: 470px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 12px;
-  font-size: 14.5px;
-  font-weight: 700;
-  cursor: pointer;
-  border: none;
-  transition: transform 0.12s ease, opacity 0.12s ease;
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn-primary {
-  background: var(--yellow);
-  color: #18191B;
-}
-
-.btn-glass {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--chalk);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.btn-outline {
-  background: var(--card);
-  color: var(--ink);
-  border: 1px solid var(--border);
-}
-
-.hero-photo {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
-}
-
-.hero-caption {
-  margin-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--chalk-muted);
-  padding: 0 4px;
-}
-
-.hero-caption strong {
-  color: var(--yellow);
-}
-
-/* Sections */
-section {
-  padding: 48px 0;
-}
-
-.section-head {
-  margin-bottom: 26px;
-}
-
-.section-kicker {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--yellow-ink);
-  margin-bottom: 6px;
-}
-
-.section-title {
-  font-family: "Hahmlet", "Pretendard", serif;
-  font-size: clamp(22px, 4vw, 28px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 8px;
-}
-
-.section-sub {
-  font-size: 15px;
-  color: var(--muted);
-}
-
-/* Pillars */
-.pillars {
-  display: grid;
-  gap: 16px;
-}
-
-@media (min-width: 740px) {
-  .pillars {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--shadow);
-}
-
-.pillar-num {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--yellow-ink);
-  background: var(--yellow-soft);
-  padding: 4px 10px;
+  min-height: 52px;
+  padding: 0 26px;
   border-radius: 999px;
-  margin-bottom: 12px;
-}
-
-.card h3 {
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 700;
-  margin-bottom: 8px;
   letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.985); }
 
-.card p {
-  font-size: 14.5px;
-  color: var(--muted);
+.btn-gold {
+  background: var(--gold);
+  color: #15161A;
+  box-shadow: 0 10px 30px -12px rgba(246, 195, 22, 0.55);
 }
+.btn-gold:hover { background: var(--gold-bright); box-shadow: 0 14px 34px -12px rgba(246, 195, 22, 0.7); }
 
-/* Opening Feature Card */
-.feature-card {
+.btn-dark { background: var(--ink); color: var(--on-dark); }
+.btn-dark:hover { background: #24262B; }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--on-dark);
+  border-color: rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--on-dark);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+.btn-outline-dark:hover { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.45); }
+
+.btn-outline-light {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 22px;
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.btn-outline-light:hover { border-color: var(--ink); }
+
+.btn .arr { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Header (glassmorphism sticky) ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  background: linear-gradient(to bottom, rgba(11, 12, 14, 0.62), rgba(11, 12, 14, 0.18));
+  border-bottom: 1px solid transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.site-header.is-scrolled {
+  background: rgba(14, 15, 17, 0.78);
+  border-bottom-color: var(--ink-line);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: 76px;
+  transition: height 0.3s ease;
+}
+.is-scrolled .header-inner { height: 66px; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  color: var(--on-dark);
+}
+.brand-icon { width: 36px; height: auto; }
+.brand-name {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand-name em { font-style: normal; color: var(--gold); }
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.nav-desktop a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: rgba(245, 244, 239, 0.76);
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.nav-desktop a:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.nav-desktop a.is-active { color: var(--gold); }
+
+.header-cta { flex: none; min-height: 44px; padding: 0 18px; font-size: 14px; }
+
+.menu-toggle {
+  display: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.menu-toggle span {
+  position: relative;
+  width: 18px;
+  height: 2px;
+  background: var(--on-dark);
+  border-radius: 2px;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.menu-toggle span::before, .menu-toggle span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--on-dark);
+  border-radius: 2px;
+  transition: transform 0.25s ease, top 0.25s ease;
+}
+.menu-toggle span::before { top: -6px; }
+.menu-toggle span::after { top: 6px; }
+.menu-open .menu-toggle span { background: transparent; }
+.menu-open .menu-toggle span::before { top: 0; transform: rotate(45deg); }
+.menu-open .menu-toggle span::after { top: 0; transform: rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  border-top: 1px solid var(--ink-line);
+  background: rgba(14, 15, 17, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  padding: 10px 0 22px;
+}
+.menu-open .mobile-menu { display: block; }
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--on-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.mobile-menu a::after { content: "→"; color: var(--gold); font-weight: 600; }
+.mobile-menu a:last-of-type { border-bottom: 0; }
+.mobile-menu .btn { width: 100%; margin-top: 12px; border-bottom: 0; }
+.mobile-menu .btn::after { content: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  box-shadow: var(--shadow);
-  display: grid;
+  background: var(--ink-deep);
+  color: var(--on-dark);
 }
-
-@media (min-width: 740px) {
-  .feature-card {
-    grid-template-columns: 0.95fr 1.05fr;
-    align-items: stretch;
-  }
-}
-
-.feature-img {
+.hero-bg { position: absolute; inset: 0; z-index: -2; }
+.hero-bg img {
   width: 100%;
   height: 100%;
-  min-height: 220px;
   object-fit: cover;
+  object-position: 58% 46%;
+  opacity: 0.62;
+  filter: saturate(0.88) contrast(1.02);
+  transform: scale(1.04);
+  animation: heroZoom 14s var(--ease) both;
+}
+@keyframes heroZoom {
+  from { transform: scale(1.10); }
+  to { transform: scale(1.04); }
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(58% 60% at 82% 26%, rgba(246, 195, 22, 0.16), transparent 68%),
+    linear-gradient(90deg, #0E0F11 0%, rgba(14, 15, 17, 0.93) 30%, rgba(14, 15, 17, 0.62) 62%, rgba(14, 15, 17, 0.32) 100%),
+    linear-gradient(180deg, rgba(14, 15, 17, 0.70) 0%, rgba(14, 15, 17, 0.04) 26%, rgba(14, 15, 17, 0.10) 62%, #141518 100%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent, rgba(20, 21, 24, 0.9) 78%);
 }
 
-.feature-body {
-  padding: 28px;
+.hero-main {
+  padding: clamp(132px, 17vh, 190px) 0 clamp(72px, 9vh, 110px);
+  min-height: min(90vh, 820px);
+  display: flex;
+  align-items: center;
+}
+.hero-copy { max-width: 720px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  border: 1px solid rgba(246, 195, 22, 0.38);
+  border-radius: 999px;
+  background: rgba(246, 195, 22, 0.10);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(246, 195, 22, 0.20);
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(35px, 6.4vw, 76px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  margin-bottom: 26px;
+  text-wrap: balance;
+}
+.hero h1 em { font-style: normal; color: var(--gold); }
+
+.hero-lead {
+  font-size: clamp(16px, 1.5vw, 18.5px);
+  line-height: 1.8;
+  color: rgba(245, 244, 239, 0.80);
+  max-width: 580px;
+  margin-bottom: 36px;
+}
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  font-size: 13.5px;
+  color: rgba(245, 244, 239, 0.60);
+}
+.hero-note::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: rgba(245, 244, 239, 0.36);
+}
+
+/* Highlight strip */
+.hero-strip {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(18, 19, 22, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.strip-item {
+  padding: 26px 26px 28px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
+}
+.strip-item:first-child { border-left: 0; padding-left: 0; }
+.strip-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.strip-item strong {
+  display: block;
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.strip-item span:last-child { display: block; font-size: 13px; color: var(--muted-dark); line-height: 1.5; }
+
+/* ---------- Section base ---------- */
+.section { padding: clamp(76px, 10vw, 132px) 0; position: relative; }
+.section-light { background: var(--paper); color: var(--text); }
+.section-cream { background: var(--paper-2); color: var(--text); }
+.section-dark { background: var(--ink); color: var(--on-dark); }
+
+.section-head { max-width: 720px; margin-bottom: clamp(40px, 5vw, 64px); }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--gold-ink);
+  margin-bottom: 18px;
+}
+.kicker::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--gold); }
+.kicker-gold { color: var(--gold); }
+
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(30px, 4.4vw, 52px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+.section-sub {
+  font-size: clamp(15.5px, 1.4vw, 17.5px);
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 620px;
+}
+.section-dark .section-sub { color: var(--muted-dark); }
+
+/* ---------- Why / Pillars ---------- */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.pillar {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(26px, 3vw, 40px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease;
+}
+.pillar::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 195, 22, 0.16), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.pillar:hover { transform: translateY(-6px); box-shadow: var(--shadow-card-hover); border-color: rgba(246, 195, 22, 0.55); }
+.pillar:hover::after { opacity: 1; }
+
+.pillar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pillar-index {
+  font-family: var(--display);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(20, 21, 24, 0.16);
+}
+.pillar-tag {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gold-ink);
+  background: var(--gold-tint);
+  padding: 6px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pillar h3 {
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+.pillar p { font-size: 15.5px; line-height: 1.78; color: var(--muted); }
+
+/* Learning cycle band */
+.cycle {
+  margin-top: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(22px, 2.6vw, 30px) clamp(22px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-card);
+}
+.cycle-title {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  padding-right: clamp(10px, 2vw, 26px);
+  border-right: 1px solid var(--line);
+}
+.cycle-steps { display: flex; align-items: center; gap: clamp(8px, 1.4vw, 16px); flex-wrap: wrap; }
+.cycle-steps li { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--text-soft); }
+.cycle-steps li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.cycle-steps li + li::after {
+  content: "→";
+  order: -1;
+  color: rgba(20, 21, 24, 0.28);
+  font-weight: 400;
+  margin-right: 8px;
+}
+
+/* ---------- Opening feature (dark) ---------- */
+.opening-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+.opening-copy .section-sub { margin-bottom: 30px; color: rgba(245, 244, 239, 0.74); }
+
+.check-list {
+  border-top: 1px solid var(--ink-line);
+  margin-bottom: 34px;
+}
+.check-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--ink-line);
+}
+.check-list dt { font-size: 14px; color: rgba(245, 244, 239, 0.58); flex: none; min-width: 76px; }
+.check-list dd { font-size: 16px; font-weight: 700; color: var(--on-dark); text-align: right; line-height: 1.55; }
+
+.opening-media { position: relative; }
+.opening-media .media-frame {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  aspect-ratio: 4 / 3.2;
+  background: var(--ink-soft);
+}
+.opening-media img { width: 100%; height: 100%; object-fit: cover; }
+.opening-media figcaption {
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(245, 244, 239, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.opening-media figcaption::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+
+.opening-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  background: rgba(14, 15, 17, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--on-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.opening-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+/* ---------- Curriculum ---------- */
+.grade-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  margin-bottom: 34px;
+}
+.grade-tab {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 52px;
+  min-width: 132px;
+  padding: 6px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.grade-tab small { font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; opacity: 0.72; }
+.grade-tab:hover { color: var(--text); }
+.grade-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 12px 28px -14px rgba(20, 21, 24, 0.65);
+}
+.grade-tab[aria-selected="true"] small { color: var(--gold); opacity: 1; }
+
+.grade-panel { animation: panelIn 0.45s var(--ease) both; }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.panel-intro { max-width: 700px; margin-bottom: 26px; }
+.panel-intro h3 {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.panel-intro p { font-size: 15.5px; color: var(--muted); }
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.course-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(24px, 3vw, 38px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.course-head { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.course-chip {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--gold-ink);
+  background: var(--gold-tint);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.course-card h4 {
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+.spec > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.spec dt { font-size: 14px; color: var(--muted); flex: none; min-width: 84px; }
+.spec dd { font-size: 15.5px; font-weight: 700; text-align: right; line-height: 1.55; color: var(--text); }
+.spec dd a { text-decoration: underline; text-underline-offset: 3px; }
+
+.course-card.is-dark {
+  background: var(--ink);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--on-dark);
+}
+.course-card.is-dark .course-chip { background: rgba(246, 195, 22, 0.16); color: var(--gold); }
+.course-card.is-dark .spec > div { border-top-color: var(--ink-line); }
+.course-card.is-dark .spec dt { color: rgba(245, 244, 239, 0.58); }
+.course-card.is-dark .spec dd { color: var(--on-dark); }
+.course-card.is-dark .spec dd a { color: var(--gold); }
+
+.panel-note {
+  margin-top: 22px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ---------- Gallery (dark) ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+.g-item { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.g-lobby { grid-column: 1; grid-row: 1; }
+.g-front { grid-column: 1; grid-row: 2; }
+.g-night { grid-column: 2; grid-row: 1 / span 2; }
+
+.g-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  background: var(--ink-soft);
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.85);
+}
+.g-lobby .g-btn { aspect-ratio: 16 / 8.2; }
+.g-front .g-btn { aspect-ratio: 16 / 8.6; }
+.g-night .g-btn { aspect-ratio: 3 / 4; flex: 1 1 auto; min-height: 420px; }
+.g-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease), filter 0.4s ease;
+}
+.g-night .g-btn img { object-position: 50% 42%; }
+.g-btn:hover img { transform: scale(1.05); filter: brightness(1.06); }
+.g-btn::after {
+  content: "＋";
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(14, 15, 17, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.g-btn:hover::after, .g-btn:focus-visible::after { opacity: 1; transform: none; }
+
+.g-item figcaption { padding: 0 4px; }
+.g-item figcaption strong { display: block; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--on-dark); margin-bottom: 2px; }
+.g-item figcaption span { font-size: 13.5px; color: rgba(245, 244, 239, 0.56); }
+
+/* Lightbox */
+.lightbox[hidden] { display: none; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(6, 7, 8, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox-inner { max-width: min(1080px, 100%); text-align: center; }
+.lightbox img {
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  margin-inline: auto;
+  border-radius: 16px;
+  box-shadow: 0 40px 100px -30px #000;
+}
+.lightbox p { margin-top: 14px; color: rgba(245, 244, 239, 0.78); font-size: 14px; }
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* ---------- FAQ ---------- */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(36px, 6vw, 92px);
+  align-items: start;
+}
+.faq-intro { position: sticky; top: 108px; }
+.faq-intro .section-sub { margin-bottom: 28px; }
+
+.faq-list { border-top: 1px solid var(--line-strong); }
+.faq-item { border-bottom: 1px solid var(--line-strong); }
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px 2px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: var(--text);
+  cursor: pointer;
+  min-height: 48px;
+  transition: color 0.2s ease;
+}
+.faq-q:hover { color: var(--gold-ink); }
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease);
+}
+.faq-icon::before, .faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.6px;
+  background: var(--text);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s var(--ease), background-color 0.25s ease;
+  border-radius: 2px;
+}
+.faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-q[aria-expanded="true"] .faq-icon { background: var(--gold); border-color: var(--gold); transform: rotate(180deg); }
+.faq-q[aria-expanded="true"] .faq-icon::before,
+.faq-q[aria-expanded="true"] .faq-icon::after { background: #141518; }
+.faq-q[aria-expanded="true"] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+.faq-a { overflow: hidden; }
+.js .faq-a {
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.38s var(--ease), opacity 0.3s ease;
+}
+.js .faq-a.is-open { opacity: 1; }
+.faq-a p {
+  padding: 0 54px 26px 2px;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 66ch;
+}
+.faq-a strong { color: var(--text); font-weight: 700; }
+
+/* ---------- Location (dark) ---------- */
+.loc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 36px);
+  align-items: stretch;
+}
+.loc-info { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.loc-card {
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  border-radius: 26px;
+  padding: clamp(24px, 3vw, 38px);
+  flex: 1;
+}
+.loc-card h3 {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.spec-dark > div { border-top-color: var(--ink-line); }
+.spec-dark dt { color: rgba(245, 244, 239, 0.56); }
+.spec-dark dd { color: var(--on-dark); }
+.spec-dark dd a { color: var(--gold); }
+
+.loc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.loc-actions .btn { flex: 1 1 auto; }
+
+.map-card {
+  background: var(--paper);
+  border-radius: 26px;
+  padding: 18px 18px 16px;
+  color: var(--text);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
-}
-
-.feature-tag {
-  align-self: flex-start;
-  background: var(--charcoal);
-  color: var(--yellow);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 8px;
-}
-
-.feature-body h2 {
-  font-family: "Hahmlet", "Pretendard", serif;
-  font-size: 24px;
-  line-height: 1.3;
-}
-
-.feature-list {
-  list-style: none;
-  display: grid;
-  gap: 9px;
-  font-size: 14.5px;
-}
-
-.feature-list li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--yellow);
-  margin-top: 8px;
-  flex-shrink: 0;
-}
-
-/* Program Tabs */
-.tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
-  overflow-x: auto;
+  gap: 12px;
   min-width: 0;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8);
 }
-
-.tab-btn {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--card);
+.map-card svg { width: 100%; height: auto; display: block; border-radius: 16px; }
+.map-caption {
+  text-align: center;
+  font-size: 13.5px;
   color: var(--muted);
-  font-size: 14.5px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.tab-btn.active {
-  background: var(--charcoal);
-  color: var(--yellow);
-  border-color: var(--charcoal);
-}
-
-.tab-panel {
-  display: none;
-}
-
-.tab-panel.active {
-  display: grid;
-  gap: 16px;
-}
-
-@media (min-width: 740px) {
-  .tab-panel.active {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.spec-row {
   display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14.5px;
-}
-
-.spec-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.spec-row span {
-  color: var(--muted);
-  flex-shrink: 0;
-}
-
-.spec-row strong {
-  text-align: right;
-}
-
-/* Location */
-.loc-grid {
-  display: grid;
-  gap: 16px;
-}
-
-@media (min-width: 740px) {
-  .loc-grid {
-    grid-template-columns: 1.05fr 0.95fr;
-  }
-}
-
-.map-svg-box {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.map-svg-box svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 12px;
-}
-
-.loc-actions {
-  display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
-  margin-top: 18px;
 }
+.map-caption::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: none; }
 
-/* Footer */
-footer {
-  background: var(--charcoal);
-  color: var(--chalk-muted);
-  padding: 32px 0;
-  font-size: 13px;
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--ink-deep);
+  color: rgba(245, 244, 239, 0.60);
+  padding: clamp(48px, 6vw, 76px) 0 clamp(56px, 6vw, 72px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13.5px;
+  line-height: 1.85;
 }
-
 .footer-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.footer-logo {
-  height: 36px;
-  width: auto;
-  object-fit: contain;
-  align-self: flex-start;
-}
-
-.footer-info {
   display: grid;
-  gap: 4px;
+  grid-template-columns: 1.1fr 1.3fr auto;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
 }
+.footer-brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.footer-logo { height: 74px; width: auto; }
+.footer-brand p { font-size: 14px; color: rgba(245, 244, 239, 0.66); }
+.footer-info p + p { margin-top: 2px; }
+.footer-info a { color: var(--gold); font-weight: 700; font-size: 15px; }
+.footer-info .copy { margin-top: 14px; font-size: 12.5px; color: rgba(245, 244, 239, 0.38); }
+.footer-nav { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.footer-nav a { min-height: 32px; display: inline-flex; align-items: center; color: rgba(245, 244, 239, 0.72); font-weight: 600; transition: color 0.2s ease; }
+.footer-nav a:hover { color: var(--gold); }
 
-/* Mobile Sticky CTA */
-.sticky-cta {
+/* ---------- Mobile floating CTA ---------- */
+.mobile-cta {
+  display: none;
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  display: flex;
-  gap: 10px;
-  z-index: 40;
+  z-index: 70;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(14, 15, 17, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+.mobile-cta .btn { flex: 1; min-height: 50px; padding: 0 12px; font-size: 15px; }
+.mobile-cta .btn-gold span { font-weight: 800; }
+.mobile-cta .btn-call { flex: 1.7; }
+.mobile-cta .btn-ghost { background: rgba(255, 255, 255, 0.10); }
+
+/* ---------- Scroll reveal ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: var(--d, 0s);
+  will-change: opacity, transform;
+}
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .nav-desktop { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .header-cta { display: none; }
+  .header-inner { height: 68px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-nav { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
 }
 
-.sticky-cta .btn {
-  flex: 1;
+@media (max-width: 960px) {
+  .pillars { grid-template-columns: 1fr; }
+  .pillar { flex-direction: row; align-items: flex-start; gap: 20px; padding: 26px 24px; }
+  .pillar-top { flex: none; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 96px; }
+  .pillar-index { font-size: 34px; }
+  .opening-grid { grid-template-columns: 1fr; gap: 36px; }
+  .opening-media { order: -1; }
+  .opening-media .media-frame { aspect-ratio: 16 / 9.5; }
+  .course-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .g-lobby { grid-column: 1 / -1; grid-row: 1; }
+  .g-front { grid-column: 1; grid-row: 2; }
+  .g-night { grid-column: 2; grid-row: 2; }
+  .g-front .g-btn, .g-night .g-btn { aspect-ratio: 4 / 3.6; flex: none; min-height: 0; }
+  .g-night .g-btn img { object-position: 50% 38%; }
+  .faq-layout { grid-template-columns: 1fr; gap: 32px; }
+  .faq-intro { position: static; }
+  .loc-grid { grid-template-columns: 1fr; }
 }
 
-@media (min-width: 780px) {
-  .sticky-cta {
-    display: none;
+@media (min-width: 861px) {
+  body { padding-bottom: 0; }
+}
+
+@media (max-width: 860px) {
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .mobile-cta { display: flex; }
+  .nav-desktop { display: none; }
+}
+
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 40px); }
+  html { scroll-padding-top: 76px; }
+  .brand-icon { width: 32px; }
+  .brand-name { font-size: 17.5px; }
+  .hero-main { padding-top: 118px; padding-bottom: 56px; min-height: auto; }
+  .hero::before {
+    background:
+      radial-gradient(70% 50% at 78% 20%, rgba(246, 195, 22, 0.12), transparent 70%),
+      linear-gradient(180deg, rgba(14, 15, 17, 0.82) 0%, rgba(14, 15, 17, 0.78) 48%, rgba(14, 15, 17, 0.94) 100%);
   }
-  body {
-    padding-bottom: 0;
-  }
+  .hero-bg img { opacity: 0.46; object-position: 62% 42%; }
+  .hero-eyebrow { font-size: 12.5px; padding: 7px 13px; margin-bottom: 20px; }
+  .hero-lead { margin-bottom: 28px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+  .hero-note { margin-top: 22px; font-size: 12.5px; }
+  .strip-grid { grid-template-columns: 1fr 1fr; }
+  .strip-item { padding: 18px 14px 20px; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .strip-item:nth-child(-n+2) { border-top: 0; }
+  .strip-item:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, 0.08); padding-left: 16px; }
+  .strip-item:nth-child(odd) { padding-left: 0; }
+  .strip-label { font-size: 11px; margin-bottom: 5px; }
+  .strip-item span:last-child { font-size: 12px; }
+  .cycle { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .cycle-title { border-right: 0; padding-right: 0; }
+  .cycle-steps { gap: 8px 12px; }
+  .pillar { flex-direction: column; gap: 14px; }
+  .pillar-top { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .grade-tabs { display: flex; width: 100%; border-radius: 22px; }
+  .grade-tab { flex: 1 1 0; min-width: 0; min-height: 54px; padding: 6px 6px; font-size: 15px; border-radius: 18px; }
+  .check-list > div { flex-direction: column; gap: 4px; padding: 14px 0; }
+  .check-list dd { text-align: left; }
+  .opening-actions .btn, .opening-copy .btn { width: 100%; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .g-lobby, .g-front, .g-night { grid-column: 1; grid-row: auto; }
+  .g-lobby .g-btn { aspect-ratio: 16 / 10; }
+  .g-front .g-btn { aspect-ratio: 16 / 10; }
+  .g-night .g-btn { aspect-ratio: 4 / 4.6; }
+  .faq-q { padding: 20px 0; gap: 14px; }
+  .faq-a p { padding: 0 10px 22px 0; font-size: 15px; }
+  .loc-actions .btn { flex: 1 1 100%; }
+  .footer-inner { grid-template-columns: 1fr; gap: 26px; }
+  .footer-nav { grid-column: auto; }
+  .footer-logo { height: 62px; }
+  .site-footer { padding-bottom: 40px; }
+  .lightbox { padding: 14px; }
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 32px; }
+  .grade-tab { font-size: 14px; }
+  .grade-tab small { font-size: 10.5px; }
+  .mobile-cta .btn { font-size: 14px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .hero-bg img { animation: none; transform: scale(1.04); }
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">본문 바로가기</a>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a href="#top" class="brand">
-      <img src="logo-official.jpg" alt="몬스터영수학원 로고" class="brand-logo">
+<!-- ============ Header ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand" aria-label="몬스터영수학원 홈으로">
+      <img src="logo-icon.png" alt="" class="brand-icon" width="36" height="36">
+      <span class="brand-name">몬스터<em>영수</em>학원</span>
     </a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="#why">교육 철학</a>
-      <a href="#opening">1월 개강</a>
-      <a href="#program">과정 안내</a>
-      <a href="#location">오시는 길</a>
+
+    <nav class="nav-desktop" aria-label="주요 메뉴">
+      <a href="#why" data-spy="why">교육 철학</a>
+      <a href="#opening" data-spy="opening">개강 안내</a>
+      <a href="#program" data-spy="program">과정 안내</a>
+      <a href="#gallery" data-spy="gallery">학원 공간</a>
+      <a href="#faq" data-spy="faq">자주 묻는 질문</a>
+      <a href="#location" data-spy="location">오시는 길</a>
     </nav>
+
+    <a href="tel:0512012345" class="btn btn-gold header-cta">전화 상담 051-201-2345</a>
+
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+    </button>
   </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
+    <div class="wrap">
+      <a href="#why">교육 철학</a>
+      <a href="#opening">2027 새해 개강</a>
+      <a href="#program">과정 안내</a>
+      <a href="#gallery">학원 공간</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#location">오시는 길</a>
+      <a href="tel:0512012345" class="btn btn-gold">전화 상담 051-201-2345</a>
+    </div>
+  </nav>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="pill">2027년 1월 11일(월) 초등 전학년 새해 개강</div>
-        <h1>몬스터 아이들은<br><em>공부 잘하는 이유</em>가 있습니다.</h1>
-        <p class="hero-desc">
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="academy-lobby.jpg" alt="" fetchpriority="high">
+    </div>
+
+    <div class="wrap hero-main">
+      <div class="hero-copy">
+        <p class="hero-eyebrow reveal">괴정동 · 사하역 6번 출구 22m · 영어·수학 전문</p>
+        <h1 class="reveal" style="--d:.08s">몬스터 아이들은<br><em>공부 잘하는 이유</em>가<br>있습니다.</h1>
+        <p class="hero-lead reveal" style="--d:.16s">
           원리를 정확히 이해하고 스스로 끝까지 풀어내는 힘.<br>
           초등 기초부터 중·고등 내신, 수능 입시까지 한 호흡으로 이어지는 영어·수학 전문 학원입니다.
         </p>
-        <div class="hero-actions">
-          <a href="tel:0512012345" class="btn btn-primary">📞 051-201-2345 전화 상담</a>
-          <a href="#location" class="btn btn-glass">📍 오시는 길 보기</a>
+        <div class="hero-actions reveal" style="--d:.24s">
+          <a href="tel:0512012345" class="btn btn-gold">
+            <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            051-201-2345 전화 상담
+          </a>
+          <a href="#program" class="btn btn-ghost">
+            학년별 과정 보기
+            <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
+        <p class="hero-note reveal" style="--d:.32s">전화 예약 후 방문 1:1 레벨테스트 · 매주 일요일 휴무</p>
       </div>
+    </div>
 
-      <div>
-        <img src="academy-lobby.jpg" alt="몬스터영수학원 인포 데스크 및 강의실 전경" class="hero-photo">
-        <div class="hero-caption">
-          <span>사하역 6번 출구 22m · 일동지엔닌 2층 211호</span>
-          <strong>영어 · 수학 전문</strong>
+    <div class="hero-strip">
+      <div class="wrap strip-grid">
+        <div class="strip-item">
+          <span class="strip-label">위치</span>
+          <strong>사하역 6번 출구 22m</strong>
+          <span>도보 약 1분 · 일동지엔닌 2층</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">개강</span>
+          <strong>2027. 1. 11 (월)</strong>
+          <span>초등 전학년 새해 개강반</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">과정</span>
+          <strong>초·중·고 영어·수학</strong>
+          <span>단과 · 영수 병행 가능</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">상담</span>
+          <strong>051-201-2345</strong>
+          <span>전화 예약 후 방문 레벨테스트</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="why">
+  <!-- ============ Why / Pillars ============ -->
+  <section class="section section-light" id="why">
     <div class="wrap">
-      <div class="section-head">
-        <div class="section-kicker">MONSTER SYSTEM</div>
+      <div class="section-head reveal">
+        <p class="kicker">교육 철학</p>
         <h2 class="section-title">왜 몬스터영수학원일까요?</h2>
         <p class="section-sub">단순 암기나 진도 채우기가 아니라, 아이가 직접 설명할 수 있을 때까지 확인합니다.</p>
       </div>
 
       <div class="pillars">
-        <article class="card">
-          <span class="pillar-num">01 · 정밀 진단</span>
-          <h3>레벨테스트 맞춤 배정</h3>
-          <p>입학 전 현재 학습 상태와 취약 단원을 정확히 파악해 아이 수준에 꼭 맞는 반과 교재로 시작합니다.</p>
+        <article class="pillar reveal">
+          <div class="pillar-top">
+            <span class="pillar-index">01</span>
+            <span class="pillar-tag">정밀 진단</span>
+          </div>
+          <div>
+            <h3>레벨테스트 맞춤 배정</h3>
+            <p>입학 전 현재 학습 상태와 취약 단원을 정확히 파악해 아이 수준에 꼭 맞는 반과 교재로 시작합니다.</p>
+          </div>
         </article>
-        <article class="card">
-          <span class="pillar-num">02 · 밀착 관리</span>
-          <h3>개념 → 유형 → 오답 완성</h3>
-          <p>배운 내용을 그날 바로 문제로 검증하고, 틀린 문항은 완전히 이해할 때까지 1:1로 다시 짚어줍니다.</p>
+        <article class="pillar reveal" style="--d:.1s">
+          <div class="pillar-top">
+            <span class="pillar-index">02</span>
+            <span class="pillar-tag">밀착 관리</span>
+          </div>
+          <div>
+            <h3>개념 → 유형 → 오답 완성</h3>
+            <p>배운 내용을 그날 바로 문제로 검증하고, 틀린 문항은 완전히 이해할 때까지 1:1로 다시 짚어줍니다.</p>
+          </div>
         </article>
-        <article class="card">
-          <span class="pillar-num">03 · 입시 연계</span>
-          <h3>초등부터 대입까지 한 흐름</h3>
-          <p>사하구 지역 학교별 내신 출제 경향과 수능까지 이어지는 체계적인 영·수 로드맵을 제공합니다.</p>
+        <article class="pillar reveal" style="--d:.2s">
+          <div class="pillar-top">
+            <span class="pillar-index">03</span>
+            <span class="pillar-tag">입시 연계</span>
+          </div>
+          <div>
+            <h3>초등부터 대입까지 한 흐름</h3>
+            <p>사하구 지역 학교별 내신 출제 경향과 수능까지 이어지는 체계적인 영·수 로드맵을 제공합니다.</p>
+          </div>
         </article>
+      </div>
+
+      <div class="cycle reveal">
+        <p class="cycle-title">몬스터 학습 사이클</p>
+        <ul class="cycle-steps">
+          <li>개념 이해</li>
+          <li>유형 적용</li>
+          <li>오답 노트</li>
+          <li>1:1 확인</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="opening" style="padding-top: 8px;">
-    <div class="wrap">
-      <div class="feature-card">
-        <img src="coaching.png" alt="교재와 학습 코칭 이미지" class="feature-img">
-        <div class="feature-body">
-          <span class="feature-tag">모집 중 · 1월 11일(월) 개강</span>
-          <h2>2027 새해 초등 전학년 개강반</h2>
-          <p style="font-size:14.5px; color:var(--muted);">
-            새 학기가 시작되기 전, 겨울방학 동안 영어·수학 기본기와 올바른 공부 습관을 세우는 가장 좋은 타이밍입니다.
-          </p>
-          <ul class="feature-list">
-            <li><span class="dot"></span><span><strong>모집 대상</strong> 초등학교 1학년 ~ 6학년 전학년</span></li>
-            <li><span class="dot"></span><span><strong>교습 과목</strong> 영어 · 수학 (단과 또는 영·수 병행 가능)</span></li>
-            <li><span class="dot"></span><span><strong>입학 상담</strong> 전화 예약 후 방문 1:1 레벨테스트 진행</span></li>
-          </ul>
-          <div style="margin-top:4px;">
-            <a href="tel:0512012345" class="btn btn-primary">📞 개강반 상담 예약하기</a>
-          </div>
+  <!-- ============ Opening feature (dark) ============ -->
+  <section class="section section-dark" id="opening">
+    <div class="wrap opening-grid">
+      <div class="opening-copy reveal">
+        <p class="kicker kicker-gold">2027 새해 개강</p>
+        <h2 class="section-title">2027 새해,<br>초등 전학년 개강반</h2>
+        <p class="section-sub">
+          새 학기가 시작되기 전, 겨울방학 동안 영어·수학 기본기와 올바른 공부 습관을 세우는 가장 좋은 타이밍입니다.
+        </p>
+
+        <dl class="check-list">
+          <div><dt>모집 대상</dt><dd>초등학교 1학년 ~ 6학년 전학년</dd></div>
+          <div><dt>교습 과목</dt><dd>영어 · 수학 (단과 또는 영·수 병행 가능)</dd></div>
+          <div><dt>개강 일정</dt><dd>2027년 1월 11일(월)</dd></div>
+          <div><dt>입학 상담</dt><dd>전화 예약 후 방문 1:1 레벨테스트 진행</dd></div>
+        </dl>
+
+        <div class="opening-actions">
+          <a href="tel:0512012345" class="btn btn-gold">개강반 상담 예약 051-201-2345</a>
         </div>
       </div>
+
+      <figure class="opening-media reveal" style="--d:.12s">
+        <div class="media-frame">
+          <span class="opening-badge">모집 중 · 2027. 1. 11 개강</span>
+          <img src="coaching.png" alt="책상 위에 놓인 책과 펜, 스탠드 조명" loading="lazy">
+        </div>
+        <figcaption>새 학기 전, 스스로 공부하는 습관을 만드는 겨울방학</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="program">
+  <!-- ============ Curriculum ============ -->
+  <section class="section section-light" id="program">
     <div class="wrap">
-      <div class="section-head">
-        <div class="section-kicker">CURRICULUM</div>
+      <div class="section-head reveal">
+        <p class="kicker">학년별 커리큘럼</p>
         <h2 class="section-title">과정 및 교습 안내</h2>
         <p class="section-sub">학년별 반 구성과 세부 시간표·교습비는 상담 시 아이 수준에 맞춰 안내해 드립니다.</p>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="과정 선택">
-        <button class="tab-btn active" type="button" data-tab="elem">초등부 (1~6학년)</button>
-        <button class="tab-btn" type="button" data-tab="mid">중등부</button>
-        <button class="tab-btn" type="button" data-tab="high">고등부 · 입시</button>
+      <div class="grade-tabs reveal" role="tablist" aria-label="학년 선택">
+        <button class="grade-tab" type="button" role="tab" id="tab-elem" aria-selected="true" aria-controls="panel-elem" data-tab="elem">초등부<small>1~6학년</small></button>
+        <button class="grade-tab" type="button" role="tab" id="tab-mid" aria-selected="false" aria-controls="panel-mid" data-tab="mid" tabindex="-1">중등부<small>내신 · 개념</small></button>
+        <button class="grade-tab" type="button" role="tab" id="tab-high" aria-selected="false" aria-controls="panel-high" data-tab="high" tabindex="-1">고등부<small>내신 · 수능</small></button>
       </div>
 
-      <div id="tab-elem" class="tab-panel active">
-        <div class="card">
-          <h3>초등 영어</h3>
-          <div class="spec-row"><span>핵심 목표</span><strong>파닉스 · 기초 문법 · 어휘 습관</strong></div>
-          <div class="spec-row"><span>수업 방식</span><strong>수준별 소수 정예 · 1:1 확인</strong></div>
-          <div class="spec-row"><span>개강 일정</span><strong>2027년 1월 11일(월)</strong></div>
+      <div class="grade-panel" id="panel-elem" role="tabpanel" aria-labelledby="tab-elem" tabindex="0">
+        <div class="panel-intro">
+          <h3>기초와 공부 습관을 세우는 시작</h3>
+          <p>영어·수학의 기본기와 올바른 공부 습관을 세우는 초등 과정입니다. 2027년 1월 11일(월) 새해 개강합니다.</p>
         </div>
-        <div class="card">
-          <h3>초등 수학</h3>
-          <div class="spec-row"><span>핵심 목표</span><strong>연산 정확도 · 서술형 사고력</strong></div>
-          <div class="spec-row"><span>수업 방식</span><strong>개념 이해 + 오답 노트 밀착 관리</strong></div>
-          <div class="spec-row"><span>개강 일정</span><strong>2027년 1월 11일(월)</strong></div>
-        </div>
-      </div>
-
-      <div id="tab-mid" class="tab-panel">
-        <div class="card">
-          <h3>중등 영어</h3>
-          <div class="spec-row"><span>핵심 목표</span><strong>중등 내신 대비 · 구문 독해 완성</strong></div>
-          <div class="spec-row"><span>관리 범위</span><strong>사하구 인근 중학교 교과서·기출</strong></div>
-          <div class="spec-row"><span>상담</span><strong>상시 레벨테스트 및 반 배정</strong></div>
-        </div>
-        <div class="card">
-          <h3>중등 수학</h3>
-          <div class="spec-row"><span>핵심 목표</span><strong>고등 수학으로 이어지는 개념 완성</strong></div>
-          <div class="spec-row"><span>관리 범위</span><strong>유형 반복 및 내신 실전 연습</strong></div>
-          <div class="spec-row"><span>상담</span><strong>상시 레벨테스트 및 반 배정</strong></div>
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-head"><span class="course-chip">영어</span><h4>초등 영어</h4></div>
+            <dl class="spec">
+              <div><dt>핵심 목표</dt><dd>파닉스 · 기초 문법 · 어휘 습관</dd></div>
+              <div><dt>수업 방식</dt><dd>수준별 소수 정예 · 1:1 확인</dd></div>
+              <div><dt>개강 일정</dt><dd>2027년 1월 11일(월)</dd></div>
+            </dl>
+          </article>
+          <article class="course-card">
+            <div class="course-head"><span class="course-chip">수학</span><h4>초등 수학</h4></div>
+            <dl class="spec">
+              <div><dt>핵심 목표</dt><dd>연산 정확도 · 서술형 사고력</dd></div>
+              <div><dt>수업 방식</dt><dd>개념 이해 + 오답 노트 밀착 관리</dd></div>
+              <div><dt>개강 일정</dt><dd>2027년 1월 11일(월)</dd></div>
+            </dl>
+          </article>
         </div>
       </div>
 
-      <div id="tab-high" class="tab-panel">
-        <div class="card">
-          <h3>고등 영어 · 수학</h3>
-          <div class="spec-row"><span>핵심 목표</span><strong>내신 등급 향상 · 수능 실전 대비</strong></div>
-          <div class="spec-row"><span>관리 범위</span><strong>사하구·부산권 고교 내신 및 모의고사</strong></div>
-          <div class="spec-row"><span>상담</span><strong>학생부·목표 대학 맞춤 상담</strong></div>
+      <div class="grade-panel" id="panel-mid" role="tabpanel" aria-labelledby="tab-mid" tabindex="0" hidden>
+        <div class="panel-intro">
+          <h3>고등으로 이어지는 개념과 내신 대비</h3>
+          <p>중등 내신 대비와 고등 수학으로 이어지는 개념 완성을 함께 관리합니다. 상시 레벨테스트로 반을 배정합니다.</p>
         </div>
-        <div class="card">
-          <h3>교습비 안내</h3>
-          <div class="spec-row"><span>교습 과목</span><strong>영어 · 수학</strong></div>
-          <div class="spec-row"><span>세부 교습비</span><strong>학원 내 게시 및 상담 시 상세 안내</strong></div>
-          <div class="spec-row"><span>문의 전화</span><strong>051-201-2345</strong></div>
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-head"><span class="course-chip">영어</span><h4>중등 영어</h4></div>
+            <dl class="spec">
+              <div><dt>핵심 목표</dt><dd>중등 내신 대비 · 구문 독해 완성</dd></div>
+              <div><dt>관리 범위</dt><dd>사하구 인근 중학교 교과서·기출</dd></div>
+              <div><dt>상담</dt><dd>상시 레벨테스트 및 반 배정</dd></div>
+            </dl>
+          </article>
+          <article class="course-card">
+            <div class="course-head"><span class="course-chip">수학</span><h4>중등 수학</h4></div>
+            <dl class="spec">
+              <div><dt>핵심 목표</dt><dd>고등 수학으로 이어지는 개념 완성</dd></div>
+              <div><dt>관리 범위</dt><dd>유형 반복 및 내신 실전 연습</dd></div>
+              <div><dt>상담</dt><dd>상시 레벨테스트 및 반 배정</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <div class="grade-panel" id="panel-high" role="tabpanel" aria-labelledby="tab-high" tabindex="0" hidden>
+        <div class="panel-intro">
+          <h3>내신과 수능을 한 흐름으로</h3>
+          <p>사하구·부산권 고교 내신과 모의고사, 수능 실전까지 목표에 맞춰 지도합니다.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-head"><span class="course-chip">영어 · 수학</span><h4>고등 영어 · 수학</h4></div>
+            <dl class="spec">
+              <div><dt>핵심 목표</dt><dd>내신 등급 향상 · 수능 실전 대비</dd></div>
+              <div><dt>관리 범위</dt><dd>사하구·부산권 고교 내신 및 모의고사</dd></div>
+              <div><dt>상담</dt><dd>학생부·목표 대학 맞춤 상담</dd></div>
+            </dl>
+          </article>
+          <article class="course-card is-dark">
+            <div class="course-head"><span class="course-chip">안내</span><h4>교습비 안내</h4></div>
+            <dl class="spec">
+              <div><dt>교습 과목</dt><dd>영어 · 수학</dd></div>
+              <div><dt>세부 교습비</dt><dd>학원 내 게시 및 상담 시 상세 안내</dd></div>
+              <div><dt>문의 전화</dt><dd><a href="tel:0512012345">051-201-2345</a></dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <p class="panel-note reveal">※ 모든 과정은 레벨테스트 후 아이 수준에 맞는 반으로 배정됩니다. 세부 시간표와 교습비는 상담 시 안내해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ Gallery (dark) ============ -->
+  <section class="section section-dark" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-gold">학원 공간</p>
+        <h2 class="section-title">직접 확인하는<br>몬스터영수학원</h2>
+        <p class="section-sub">사하역 6번 출구에서 22m, 일동지엔닌 상가 2층에 자리한 학원의 실제 모습입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="g-item g-lobby reveal">
+          <button class="g-btn" type="button" data-lightbox="academy-lobby.jpg" data-caption="인포 데스크와 로비 — 몬스터영수학원" aria-label="인포 데스크와 로비 사진 크게 보기">
+            <img src="academy-lobby.jpg" alt="몬스터영수학원 인포 데스크와 로비 내부" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>인포 데스크 · 로비</strong>
+            <span>상담과 안내가 이루어지는 학원 입구</span>
+          </figcaption>
+        </figure>
+
+        <figure class="g-item g-front reveal" style="--d:.08s">
+          <button class="g-btn" type="button" data-lightbox="academy-front.jpg" data-caption="낙동대로변 몬스터영수학원 외관과 간판 — 주간" aria-label="주간 외관과 간판 사진 크게 보기">
+            <img src="academy-front.jpg" alt="몬스터영수학원 건물 외관과 간판 (주간)" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>주간 외관 · 정면 간판</strong>
+            <span>낙동대로 301, 일동지엔닌 상가 2층</span>
+          </figcaption>
+        </figure>
+
+        <figure class="g-item g-night reveal" style="--d:.16s">
+          <button class="g-btn" type="button" data-lightbox="academy-sign-night.jpg" data-caption="사하역 방향에서 바라본 몬스터영수학원 야간 돌출 간판" aria-label="야간 돌출 간판 사진 크게 보기">
+            <img src="academy-sign-night.jpg" alt="몬스터영수학원 야간 돌출 간판" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>야간 돌출 간판</strong>
+            <span>사하역 방향에서 쉽게 찾을 수 있는 간판</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section-light" id="faq">
+    <div class="wrap faq-layout">
+      <div class="faq-intro reveal">
+        <p class="kicker">자주 묻는 질문</p>
+        <h2 class="section-title">학부모님이 많이<br>문의하시는 내용</h2>
+        <p class="section-sub">아래 내용 외에 궁금한 점은 전화 051-201-2345로 편하게 문의해 주세요.</p>
+        <a href="tel:0512012345" class="btn btn-dark">전화로 상담하기</a>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+            <span>레벨테스트는 어떻게 진행되나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a is-open" id="faq-a1" role="region" aria-labelledby="faq-q1">
+            <p>입학 전 현재 학습 상태와 취약 단원을 정확히 파악해, 아이 수준에 꼭 맞는 반과 교재로 배정합니다. <strong>전화(051-201-2345)로 예약 후 방문</strong>해 1:1 레벨테스트를 진행합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+            <span>학기 중간에도 등록할 수 있나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+            <p>상시 레벨테스트 및 반 배정을 진행하고 있습니다. 학기 중 등록 가능 여부와 반별 정원은 <strong>전화 상담 시 안내해 드립니다.</strong></p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+            <span>학교 내신·시험 대비는 어떻게 하나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+            <p>중등은 <strong>사하구 인근 중학교 교과서와 기출</strong>을 바탕으로 내신을 대비하고, 고등은 <strong>사하구·부산권 고교 내신과 모의고사</strong>를 중심으로 수능 실전까지 연계해 지도합니다. 학교별 시험 일정과 대비 계획은 상담 시 안내해 드립니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+            <span>교습비는 얼마인가요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+            <p>세부 교습비는 <strong>학원 내 게시 및 상담 시</strong> 학생의 학년과 수강 과정에 맞춰 상세히 안내해 드립니다. 교습 과목은 영어·수학이며 단과 또는 영·수 병행이 가능합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+            <span>학원 위치와 운영 시간이 궁금해요.</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+            <p>부산 사하구 낙동대로 301, 일동지엔닌 상가 2층 211호에 있으며, <strong>지하철 1호선 사하역 6번 출구에서 22m(도보 약 1분)</strong>입니다. 매주 일요일은 휴무이며, 학년·학기별 수업 시간표와 상담 가능 시간은 전화로 확인하실 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+            <span>초등 개강은 언제인가요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+            <p><strong>2027년 1월 11일(월)</strong> 초등 전학년 새해 개강반을 모집합니다. 초등학교 1학년부터 6학년까지 대상이며, 영어·수학 단과 또는 영·수 병행이 가능합니다.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="location" style="padding-top: 8px;">
+  <!-- ============ Location (dark) ============ -->
+  <section class="section section-dark" id="location">
     <div class="wrap">
-      <div class="section-head">
-        <div class="section-kicker">LOCATION &amp; CONTACT</div>
-        <h2 class="section-title">오시는 길 · 상담 문의</h2>
-        <p class="section-sub">부산 지하철 1호선 사하역 6번 출구 바로 앞(22m)에 위치해 있어 통원이 안전하고 편리합니다.</p>
+      <div class="section-head reveal">
+        <p class="kicker kicker-gold">오시는 길 · 상담</p>
+        <h2 class="section-title">사하역 6번 출구 22m,<br>통원이 안전하고 편리합니다</h2>
+        <p class="section-sub">부산 지하철 1호선 사하역 6번 출구 바로 앞(22m)에 위치해 있습니다.</p>
       </div>
 
       <div class="loc-grid">
-        <div class="card">
-          <h3>몬스터영수학원</h3>
-          <div class="spec-row"><span>도로명 주소</span><strong>부산 사하구 낙동대로 301, 2층 상가 211호</strong></div>
-          <div class="spec-row"><span>건물 안내</span><strong>괴정동 일동지엔닌 상가 2층</strong></div>
-          <div class="spec-row"><span>지하철</span><strong>1호선 사하역 6번 출구 22m</strong></div>
-          <div class="spec-row"><span>휴무 안내</span><strong>매주 일요일 휴무</strong></div>
-          <div class="spec-row"><span>전화 상담</span><strong><a href="tel:0512012345" style="text-decoration:underline;">051-201-2345</a></strong></div>
-
+        <div class="loc-info reveal">
+          <div class="loc-card">
+            <h3>몬스터영수학원</h3>
+            <dl class="spec spec-dark">
+              <div><dt>도로명 주소</dt><dd>부산 사하구 낙동대로 301, 2층 상가 211호</dd></div>
+              <div><dt>건물 안내</dt><dd>괴정동 일동지엔닌 상가 2층</dd></div>
+              <div><dt>지하철</dt><dd>1호선 사하역 6번 출구 22m</dd></div>
+              <div><dt>휴무 안내</dt><dd>매주 일요일 휴무</dd></div>
+              <div><dt>전화 상담</dt><dd><a href="tel:0512012345">051-201-2345</a></dd></div>
+            </dl>
+          </div>
           <div class="loc-actions">
-            <a href="tel:0512012345" class="btn btn-primary">📞 전화 걸기</a>
-            <a href="https://map.naver.com/p/entry/place/2035613764" target="_blank" rel="noopener" class="btn btn-outline">네이버 지도</a>
-            <a href="https://place.map.kakao.com/352023518" target="_blank" rel="noopener" class="btn btn-outline">카카오맵</a>
+            <a href="tel:0512012345" class="btn btn-gold">051-201-2345 전화 걸기</a>
+            <a href="https://map.naver.com/p/entry/place/2035613764" target="_blank" rel="noopener" class="btn btn-outline-dark">네이버 지도</a>
+            <a href="https://place.map.kakao.com/352023518" target="_blank" rel="noopener" class="btn btn-outline-dark">카카오맵</a>
           </div>
         </div>
 
-        <div class="map-svg-box" aria-label="몬스터영수학원 건물 외관 및 사하역 약도">
-          <div style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:8px;">
-            <img src="academy-exterior.jpg" alt="몬스터영수학원 건물 외관 간판" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
-            <img src="academy-sign-night.jpg" alt="몬스터영수학원 야간 돌출 간판" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
-          </div>
-          <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
-            <rect width="420" height="200" rx="12" fill="#F1EFE8"/>
-            <rect x="0" y="112" width="420" height="40" fill="#DCD8CC"/>
-            <text x="22" y="137" font-size="13" font-weight="700" fill="#5A5D64">낙동대로 (부산 1호선 라인)</text>
+        <div class="map-card reveal" style="--d:.1s">
+          <svg viewBox="0 0 460 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사하역 6번 출구에서 몬스터영수학원까지 도보 22m 약도">
+            <rect width="460" height="252" rx="16" fill="#F1EFE8"/>
+            <!-- subtle city blocks -->
+            <rect x="20" y="20" width="110" height="46" rx="8" fill="#E7E4DA"/>
+            <rect x="300" y="132" width="140" height="44" rx="8" fill="#E7E4DA"/>
+            <rect x="20" y="200" width="90" height="34" rx="8" fill="#E7E4DA"/>
+            <!-- road -->
+            <rect x="0" y="168" width="460" height="56" fill="#DFDCD2"/>
+            <line x1="0" y1="196" x2="460" y2="196" stroke="#F8F7F3" stroke-width="2.5" stroke-dasharray="14 12"/>
+            <text x="22" y="188" font-size="12" font-weight="700" fill="#6B6E75">낙동대로</text>
 
-            <rect x="30" y="98" width="128" height="68" rx="10" fill="#2B2B2B"/>
-            <text x="94" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#FAF9F5">사하역 (1호선)</text>
-            <text x="94" y="148" text-anchor="middle" font-size="12" fill="#F6C316">6번 출구</text>
+            <!-- station -->
+            <rect x="24" y="96" width="150" height="60" rx="14" fill="#141518"/>
+            <circle cx="48" cy="126" r="12" fill="#F6C316"/>
+            <text x="48" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#141518">1</text>
+            <text x="70" y="122" font-size="16" font-weight="800" fill="#F8F7F3">사하역</text>
+            <text x="70" y="141" font-size="11.5" font-weight="700" fill="#F6C316">1호선 · 6번 출구</text>
 
-            <path d="M164 132 L228 132 L228 84" stroke="#F6C316" stroke-width="5" stroke-dasharray="6 5" fill="none"/>
-            <text x="196" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#8C6800">도보 22m</text>
+            <!-- walking path -->
+            <path d="M176 126 H236 V72 H280" fill="none" stroke="#F6C316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 11"/>
+            <path d="M270 64 L282 72 L270 80" fill="none" stroke="#F6C316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="188" y="84" width="78" height="26" rx="13" fill="#FFFFFF" stroke="#E5E1D6"/>
+            <text x="227" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#7E5E00">도보 22m</text>
 
-            <rect x="192" y="16" width="198" height="74" rx="12" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="2.5"/>
-            <circle cx="220" cy="53" r="14" fill="#F6C316"/>
-            <text x="220" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#18191B">M</text>
-            <text x="244" y="49" font-size="15" font-weight="800" fill="#18191B">몬스터영수학원</text>
-            <text x="244" y="68" font-size="12" fill="#5A5D64">일동지엔닌 상가 2층 211호</text>
+            <!-- academy pin -->
+            <rect x="278" y="24" width="162" height="92" rx="16" fill="#FFFFFF" stroke="#141518" stroke-width="2.5"/>
+            <circle cx="304" cy="70" r="14" fill="#F6C316"/>
+            <text x="304" y="75" text-anchor="middle" font-size="14" font-weight="900" fill="#141518">M</text>
+            <text x="328" y="62" font-size="15" font-weight="800" fill="#141518">몬스터영수학원</text>
+            <text x="328" y="81" font-size="11.5" font-weight="600" fill="#5C5F66">일동지엔닌 상가 2층</text>
+            <text x="328" y="98" font-size="11.5" font-weight="600" fill="#5C5F66">211호</text>
           </svg>
-          <div style="font-size:12.5px; color:var(--muted); text-align:center;">
-            사하역 6번 출구에서 직진 도보 1분 · 일동지엔닌 상가 2층
-          </div>
+          <p class="map-caption">사하역 6번 출구에서 직진 도보 1분 · 일동지엔닌 상가 2층</p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
   <div class="wrap footer-inner">
-    <img src="logo-official.jpg" alt="몬스터영수학원 로고" class="footer-logo">
-    <div class="footer-info">
-      <div>학원설립·운영등록번호: 제3000036111호 | 교습과목: 영어, 수학</div>
-      <div>부산광역시 사하구 낙동대로 301, 2층 상가 211호(괴정동, 일동지엔닌) | 전화: 051-201-2345</div>
+    <div class="footer-brand">
+      <img src="logo-mark.png" alt="몬스터영수학원" class="footer-logo" width="133" height="74" loading="lazy">
+      <p>초·중·고 영어·수학 전문<br>괴정동 몬스터영수학원</p>
     </div>
+
+    <div class="footer-info">
+      <p>학원설립·운영등록번호: 제3000036111호 | 교습과목: 영어, 수학</p>
+      <p>부산광역시 사하구 낙동대로 301, 2층 상가 211호 (괴정동, 일동지엔닌)</p>
+      <p><a href="tel:0512012345">051-201-2345</a></p>
+      <p class="copy">© 2026 몬스터영수학원. All rights reserved.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="바닥글 메뉴">
+      <a href="#why">교육 철학</a>
+      <a href="#opening">개강 안내</a>
+      <a href="#program">과정 안내</a>
+      <a href="#gallery">학원 공간</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#location">오시는 길</a>
+    </nav>
   </div>
 </footer>
 
-<div class="sticky-cta">
-  <a href="tel:0512012345" class="btn btn-primary">📞 051-201-2345 상담</a>
-  <a href="https://map.naver.com/p/entry/place/2035613764" target="_blank" rel="noopener" class="btn btn-outline">🗺️ 지도 보기</a>
+<!-- ============ Mobile floating CTA ============ -->
+<nav class="mobile-cta" aria-label="빠른 상담">
+  <a href="tel:0512012345" class="btn btn-gold btn-call">
+    <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    전화 상담 <span>051-201-2345</span>
+  </a>
+  <a href="#location" class="btn btn-ghost">
+    <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+    오시는 길
+  </a>
+</nav>
+
+<!-- ============ Lightbox ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <button class="lightbox-close" type="button" id="lightboxClose" aria-label="닫기">✕</button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
 </div>
 
 <script>
-const buttons = document.querySelectorAll('.tab-btn');
-const panels = document.querySelectorAll('.tab-panel');
-buttons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    buttons.forEach((b) => b.classList.remove('active'));
-    panels.forEach((p) => p.classList.remove('active'));
-    btn.classList.add('active');
-    const target = document.getElementById('tab-' + btn.dataset.tab);
-    if (target) target.classList.add('active');
+(function () {
+  var doc = document;
+  var root = doc.documentElement;
+
+  /* ---------- Header: scrolled state + mobile menu ---------- */
+  var header = doc.getElementById('siteHeader');
+  var onScroll = function () {
+    if (window.scrollY > 16) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var menuToggle = doc.getElementById('menuToggle');
+  var setMenu = function (open) {
+    header.classList.toggle('menu-open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  };
+  menuToggle.addEventListener('click', function () {
+    setMenu(!header.classList.contains('menu-open'));
   });
-});
+  doc.querySelectorAll('#mobileMenu a').forEach(function (a) {
+    a.addEventListener('click', function () { setMenu(false); });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = doc.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Scrollspy for desktop nav ---------- */
+  var spyLinks = doc.querySelectorAll('.nav-desktop a[data-spy]');
+  var spySections = [];
+  spyLinks.forEach(function (link) {
+    var sec = doc.getElementById(link.getAttribute('data-spy'));
+    if (sec) spySections.push({ id: sec.id, el: sec });
+  });
+  if ('IntersectionObserver' in window && spySections.length) {
+    var spyIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = entry.target.id;
+        spyLinks.forEach(function (link) {
+          var active = link.getAttribute('data-spy') === id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    spySections.forEach(function (s) { spyIO.observe(s.el); });
+  }
+
+  /* ---------- Curriculum tabs ---------- */
+  var tabs = Array.prototype.slice.call(doc.querySelectorAll('.grade-tab'));
+  var panels = Array.prototype.slice.call(doc.querySelectorAll('.grade-panel'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      var on = p.id === 'panel-' + tab.getAttribute('data-tab');
+      p.hidden = !on;
+      if (on) {
+        p.classList.remove('grade-panel');
+        void p.offsetWidth;
+        p.classList.add('grade-panel');
+      }
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  var faqButtons = Array.prototype.slice.call(doc.querySelectorAll('.faq-q'));
+  function faqPanel(btn) { return doc.getElementById(btn.getAttribute('aria-controls')); }
+  function openFaq(btn, open) {
+    var panel = faqPanel(btn);
+    if (!panel) return;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.classList.toggle('is-open', open);
+    if (open) {
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    } else {
+      panel.style.maxHeight = '0px';
+    }
+  }
+  faqButtons.forEach(function (btn) {
+    var panel = faqPanel(btn);
+    if (!panel) return;
+    var isOpen = btn.getAttribute('aria-expanded') === 'true';
+    if (root.classList.contains('js')) {
+      panel.style.maxHeight = isOpen ? (panel.scrollHeight + 40) + 'px' : '0px';
+    }
+    btn.addEventListener('click', function () {
+      var willOpen = btn.getAttribute('aria-expanded') !== 'true';
+      openFaq(btn, willOpen);
+    });
+  });
+  window.addEventListener('resize', function () {
+    faqButtons.forEach(function (btn) {
+      if (btn.getAttribute('aria-expanded') === 'true') {
+        var panel = faqPanel(btn);
+        if (panel) panel.style.maxHeight = (panel.scrollHeight + 40) + 'px';
+      }
+    });
+  });
+
+  /* ---------- Gallery lightbox ---------- */
+  var lightbox = doc.getElementById('lightbox');
+  var lightboxImg = doc.getElementById('lightboxImg');
+  var lightboxCaption = doc.getElementById('lightboxCaption');
+  var lightboxClose = doc.getElementById('lightboxClose');
+  var lastFocus = null;
+
+  function openLightbox(src, caption, alt) {
+    lastFocus = doc.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || caption || '';
+    lightboxCaption.textContent = caption || '';
+    lightbox.hidden = false;
+    requestAnimationFrame(function () { lightbox.classList.add('is-open'); });
+    doc.body.style.overflow = 'hidden';
+    lightboxClose.focus();
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    doc.body.style.overflow = '';
+    window.setTimeout(function () {
+      lightbox.hidden = true;
+      lightboxImg.removeAttribute('src');
+    }, 220);
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  doc.querySelectorAll('.g-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var img = btn.querySelector('img');
+      openLightbox(btn.getAttribute('data-lightbox'), btn.getAttribute('data-caption'), img ? img.alt : '');
+    });
+  });
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!lightbox.hidden) closeLightbox();
+      if (header.classList.contains('menu-open')) setMenu(false);
+    }
+  });
+})();
 </script>
 
 </body>

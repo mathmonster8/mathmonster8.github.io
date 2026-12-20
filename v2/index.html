@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>괴정동 몬스터영수학원 — V2 스마트 모던 에듀</title>
+<meta name="description" content="부산 사하구 괴정동 사하역 6번 출구 22m 몬스터영수학원. 수학은 원리로, 영어는 뼈대로. 초·중·고 내신·수능 영어·수학 전문, 2027년 1월 11일 초등 전학년 개강.">
+<meta name="theme-color" content="#1648D8">
+<link rel="icon" type="image/png" href="../logo-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+/* ============================================================
+   V2 — 퓨어 화이트 & 코발트 블루 · 스마트 모던 에듀
+   Palette: White (#FFFFFF / #F4F7FB) · Deep Cobalt (#1648D8) · Monster Yellow (#F6C316)
+   ============================================================ */
+:root {
+  --white: #FFFFFF;
+  --bg: #F4F7FB;
+  --bg-2: #EAF0FA;
+  --cobalt: #1648D8;
+  --cobalt-2: #2A63F0;
+  --cobalt-deep: #0E2F96;
+  --cobalt-ink: #0B2470;
+  --yellow: #F6C316;
+  --yellow-2: #FFDD55;
+  --ink: #0F172A;
+  --text: #131C33;
+  --muted: #5B6782;
+  --line: rgba(15, 23, 42, 0.10);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --latin: "Plus Jakarta Sans", "Pretendard Variable", "Pretendard", sans-serif;
+  --ease: cubic-bezier(0.22, 0.7, 0.22, 1);
+  --sh: 0 1px 2px rgba(15, 23, 42, 0.04), 0 24px 60px -34px rgba(15, 23, 42, 0.28);
+  --sh-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 36px 70px -32px rgba(22, 72, 216, 0.32);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 86px; }
+body {
+  font-family: var(--sans);
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  padding-bottom: calc(74px + env(safe-area-inset-bottom));
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; color: inherit; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4, p, li { word-break: keep-all; overflow-wrap: anywhere; }
+::selection { background: var(--yellow); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1220px, calc(100% - 48px)); margin-inline: auto; }
+.skip { position: fixed; top: -80px; left: 16px; z-index: 200; background: var(--cobalt); color: #fff; font-weight: 800; padding: 12px 18px; border-radius: 12px; transition: top 0.2s ease; }
+.skip:focus { top: 12px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 26px; border-radius: 999px;
+  font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform 0.2s var(--ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-cobalt { background: var(--cobalt); color: #fff; box-shadow: 0 14px 32px -14px rgba(22, 72, 216, 0.7); }
+.btn-cobalt:hover { background: var(--cobalt-2); box-shadow: 0 18px 40px -14px rgba(22, 72, 216, 0.8); }
+.btn-yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 14px 32px -14px rgba(246, 195, 22, 0.65); }
+.btn-yellow:hover { background: var(--yellow-2); }
+.btn-ghost { background: #fff; color: var(--text); border-color: var(--line-strong); }
+.btn-ghost:hover { border-color: var(--cobalt); color: var(--cobalt); }
+.btn-white { background: #fff; color: var(--cobalt); }
+.btn-white:hover { background: #F2F6FF; }
+.btn-outline-white { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+.btn-outline-white:hover { background: rgba(255, 255, 255, 0.14); border-color: #fff; }
+
+/* Header */
+.hdr { position: fixed; inset: 0 0 auto 0; z-index: 80; background: rgba(255, 255, 255, 0.72); border-bottom: 1px solid transparent; backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+.hdr.is-scrolled { background: rgba(255, 255, 255, 0.93); border-bottom-color: var(--line); box-shadow: 0 14px 34px -26px rgba(15, 23, 42, 0.35); }
+.hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 78px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.brand-ico { width: 36px; height: 36px; }
+.brand-name { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--ink); white-space: nowrap; }
+.brand-name em { font-style: normal; color: var(--cobalt); }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 14.5px; font-weight: 700; color: #3B4864; border-radius: 999px; transition: color 0.2s ease, background-color 0.2s ease; }
+.nav a:hover { color: var(--cobalt); background: rgba(22, 72, 216, 0.07); }
+.hdr-right { display: flex; align-items: center; gap: 12px; flex: none; }
+.versions { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+.versions a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 32px; padding: 0 10px; border-radius: 999px; font-family: var(--latin); font-size: 13px; font-weight: 800; letter-spacing: 0.03em; color: #6A7894; transition: background-color 0.2s ease, color 0.2s ease; }
+.versions a:hover { color: var(--cobalt); }
+.versions a[aria-current="page"] { background: var(--cobalt); color: #fff; }
+.hdr-cta { min-height: 42px; padding: 0 18px; font-size: 14px; }
+
+/* ============ HERO ============ */
+.hero { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: 118px 0 56px; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #F0F5FD 58%, #E7F0FD 100%); }
+.hero-blobs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; animation: blobMove 18s ease-in-out infinite alternate; }
+.blob-1 { width: 560px; height: 560px; left: -160px; top: -180px; background: radial-gradient(circle at 30% 30%, #7DA2FF, rgba(125, 162, 255, 0)); }
+.blob-2 { width: 520px; height: 520px; right: -140px; top: 8%; background: radial-gradient(circle at 60% 40%, #FFE27A, rgba(255, 226, 122, 0)); animation-delay: -6s; }
+.blob-3 { width: 480px; height: 480px; left: 34%; bottom: -220px; background: radial-gradient(circle at 50% 50%, #9EC0FF, rgba(158, 192, 255, 0)); animation-delay: -11s; }
+@keyframes blobMove { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(4%, 4%, 0) scale(1.14); } }
+.hero-dots { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(22, 72, 216, 0.16) 1.2px, transparent 1.2px); background-size: 30px 30px; mask-image: linear-gradient(120deg, #000 0%, transparent 55%); -webkit-mask-image: linear-gradient(120deg, #000 0%, transparent 55%); }
+.hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: clamp(28px, 4vw, 56px); align-items: center; width: 100%; }
+.hero-copy { max-width: 640px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; margin-bottom: 24px; border-radius: 999px; background: #fff; border: 1px solid rgba(22, 72, 216, 0.22); color: var(--cobalt); font-size: 13.5px; font-weight: 800; box-shadow: 0 10px 24px -18px rgba(22, 72, 216, 0.55); }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 4px rgba(246, 195, 22, 0.28); }
+.hero h1 { font-size: clamp(44px, 6.3vw, 94px); font-weight: 900; line-height: 1.05; letter-spacing: -0.05em; color: var(--ink); margin-bottom: 24px; text-wrap: balance; }
+.hero h1 .hl { position: relative; display: inline-block; padding: 0 0.12em 0.04em; color: #fff; z-index: 0; }
+.hero h1 .hl::before { content: ""; position: absolute; inset: 0.14em -0.04em 0.02em -0.04em; background: var(--cobalt); border-radius: 0.16em; transform: skewX(-6deg) scaleX(0); transform-origin: left center; animation: wipeIn 0.7s var(--ease) 0.5s forwards; z-index: -1; }
+.hero h1 .hl-y { position: relative; display: inline-block; color: var(--ink); z-index: 0; }
+.hero h1 .hl-y::after { content: ""; position: absolute; left: -0.04em; right: -0.04em; bottom: 0.04em; height: 0.34em; background: var(--yellow); z-index: -1; border-radius: 4px; transform-origin: left center; transform: scaleX(0); animation: wipeIn 0.6s var(--ease) 0.8s forwards; }
+@keyframes wipeIn { to { transform: skewX(-6deg) scaleX(1); } }
+@keyframes wipeInY { to { transform: scaleX(1); } }
+.hero h1 .hl-y::after { animation-name: wipeInY; }
+.hero-lead { max-width: 500px; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.8; color: var(--muted); margin-bottom: 32px; }
+.hero-lead strong { color: var(--text); font-weight: 800; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-pills li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.82); border: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: #2C3A57; box-shadow: 0 12px 26px -22px rgba(15, 23, 42, 0.4); }
+.hero-pills li b { color: var(--cobalt); font-weight: 800; }
+
+/* Hero visual */
+.hero-visual { position: relative; min-height: 520px; display: flex; align-items: center; justify-content: center; }
+.hero-card { position: relative; width: min(100%, 470px); border-radius: 34px; overflow: hidden; background: var(--cobalt); box-shadow: 0 44px 90px -40px rgba(22, 72, 216, 0.65); transform: rotate(1.5deg); }
+.hero-card img { width: 100%; aspect-ratio: 4 / 4.7; object-fit: cover; object-position: 52% 40%; animation: softZoom 16s ease-in-out infinite alternate; }
+@keyframes softZoom { from { transform: scale(1.03); } to { transform: scale(1.12); } }
+.hero-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 72, 216, 0.08) 0%, transparent 40%, rgba(11, 36, 112, 0.86) 100%); }
+.hero-card-text { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 22px; color: #fff; }
+.hero-card-text span { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--yellow); margin-bottom: 6px; }
+.hero-card-text strong { display: block; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; }
+.hero-card-text p { font-size: 13.5px; color: rgba(255, 255, 255, 0.78); margin-top: 4px; }
+.fbadge { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px 12px 12px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 22px 44px -24px rgba(15, 23, 42, 0.4); animation: floaty 5.6s ease-in-out infinite alternate; }
+.fbadge .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: var(--latin); font-size: 19px; font-weight: 800; color: #fff; background: var(--cobalt); }
+.fbadge b { display: block; font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); line-height: 1.3; }
+.fbadge span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.fb-1 { top: 2%; left: -2%; animation-delay: 0s; }
+.fb-2 { top: 24%; right: -3%; animation-delay: -1.6s; }
+.fb-3 { bottom: 13%; left: -5%; animation-delay: -3.2s; }
+.fb-4 { bottom: 2%; right: 0; animation-delay: -4.4s; }
+.fb-yellow .ic { background: var(--yellow); color: var(--ink); }
+.fb-ink .ic { background: var(--ink); color: var(--yellow); }
+@keyframes floaty { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-14px) rotate(-1.5deg); } }
+
+/* Wave divider */
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; pointer-events: none; }
+.hero-wave svg { display: block; width: 100%; height: 70px; }
+
+/* ============ Section base ============ */
+.section { position: relative; padding: clamp(80px, 9vw, 124px) 0; }
+.sec-white { background: var(--white); }
+.sec-bg { background: var(--bg); }
+.sec-head { max-width: 740px; margin-bottom: clamp(40px, 5vw, 60px); }
+.kicker { display: inline-flex; align-items: center; gap: 9px; font-family: var(--latin); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 14px; }
+.kicker::before { content: ""; width: 24px; height: 3px; border-radius: 3px; background: var(--yellow); }
+.sec-title { font-size: clamp(32px, 4.2vw, 52px); font-weight: 900; line-height: 1.16; letter-spacing: -0.045em; color: var(--ink); margin-bottom: 16px; text-wrap: balance; }
+.sec-title .blue { color: var(--cobalt); }
+.sec-title mark { background: linear-gradient(transparent 58%, var(--yellow) 58%); color: inherit; padding: 0 0.06em; }
+.sec-sub { max-width: 600px; font-size: clamp(15.5px, 1.35vw, 17px); line-height: 1.8; color: var(--muted); }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ============ Tracks (interactive showcase) ============ */
+.tracks-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 34px; }
+.tracks-top .sec-head { margin-bottom: 0; }
+.tabs { display: inline-flex; padding: 6px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 0 16px 34px -26px rgba(15, 23, 42, 0.4); }
+.tab { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: transparent; font-size: 15.5px; font-weight: 800; color: #5A6785; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
+.tab .tab-ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-family: var(--latin); font-size: 14px; font-weight: 800; background: rgba(15, 23, 42, 0.07); color: #51607E; transition: background-color 0.25s ease, color 0.25s ease; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--cobalt); color: #fff; box-shadow: 0 12px 26px -12px rgba(22, 72, 216, 0.65); }
+.tab[aria-selected="true"] .tab-ic { background: var(--yellow); color: var(--ink); }
+.tab.tab-eng[aria-selected="true"] { background: var(--ink); box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.55); }
+.tab.tab-eng[aria-selected="true"] .tab-ic { background: var(--yellow); color: var(--ink); }
+
+.stage { position: relative; border-radius: 32px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: var(--sh); }
+.panel[hidden] { display: none; }
+.panel { display: grid; grid-template-columns: 0.86fr 1.14fr; min-height: 440px; animation: panelIn 0.5s var(--ease) both; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.panel-visual { position: relative; overflow: hidden; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+.panel-math .panel-visual { background: radial-gradient(90% 90% at 15% 10%, #3568F5 0%, #1648D8 55%, #0E2F96 100%); }
+.panel-eng .panel-visual { background: radial-gradient(90% 90% at 15% 10%, #FFE066 0%, #F6C316 55%, #E0A800 100%); color: var(--ink); }
+.pv-ghost { position: absolute; right: -10px; bottom: -42px; font-family: var(--latin); font-size: 200px; font-weight: 800; line-height: 1; opacity: 0.12; pointer-events: none; user-select: none; letter-spacing: -0.06em; }
+.pv-top { position: relative; display: inline-flex; align-items: center; gap: 8px; font-family: var(--latin); font-size: 14px; font-weight: 800; letter-spacing: 0.16em; }
+.pv-top::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pv-title { position: relative; font-size: clamp(30px, 3.4vw, 44px); font-weight: 900; line-height: 1.12; letter-spacing: -0.045em; margin: 16px 0 auto; }
+.pv-title small { display: block; font-family: var(--latin); font-size: 15px; font-weight: 700; letter-spacing: 0.02em; opacity: 0.8; margin-top: 10px; }
+.pv-art { position: relative; width: 100%; height: 128px; margin-top: 22px; }
+.pv-art svg { width: 100%; height: 100%; overflow: visible; }
+.panel-math .pv-art path, .panel-math .pv-art circle, .panel-math .pv-art line { stroke: #fff; }
+.panel-eng .pv-art path, .panel-eng .pv-art circle, .panel-eng .pv-art line { stroke: var(--ink); }
+.art-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 620; stroke-dashoffset: 620; animation: draw 2.2s var(--ease) 0.25s forwards; }
+.art-line-2 { fill: none; stroke-width: 1.6; opacity: 0.55; stroke-dasharray: 620; stroke-dashoffset: 620; animation: draw 2.6s var(--ease) 0.5s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.pv-formula { position: relative; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 8px 14px; border-radius: 999px; border: 1px solid currentColor; font-family: var(--latin); font-size: 14px; font-weight: 700; opacity: 0.92; }
+.panel-eng .pv-formula { border-color: rgba(15, 23, 42, 0.4); }
+
+.panel-detail { padding: clamp(28px, 3.4vw, 44px); display: flex; flex-direction: column; justify-content: center; }
+.pd-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--cobalt); margin-bottom: 8px; }
+.panel-eng .pd-tag { color: #A87B00; }
+.pd-title { font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; letter-spacing: -0.035em; color: var(--ink); margin-bottom: 20px; }
+.pd-steps { display: flex; flex-direction: column; gap: 12px; }
+.pd-steps li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border-radius: 18px; background: var(--bg); border: 1px solid transparent; transition: border-color 0.25s ease, transform 0.25s var(--ease), background-color 0.25s ease; }
+.pd-steps li:hover { border-color: rgba(22, 72, 216, 0.35); background: #fff; transform: translateX(4px); }
+.panel-eng .pd-steps li:hover { border-color: rgba(246, 195, 22, 0.7); }
+.pd-no { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-family: var(--latin); font-size: 15px; font-weight: 800; color: #fff; background: var(--cobalt); }
+.panel-eng .pd-no { background: var(--yellow); color: var(--ink); }
+.pd-steps h4 { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 3px; }
+.pd-steps p { font-size: 14.5px; line-height: 1.68; color: var(--muted); }
+
+/* Quick compare cards */
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+.vs-card { position: relative; padding: 24px 26px; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: 0 22px 44px -36px rgba(15, 23, 42, 0.4); }
+.vs-card h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 12px; }
+.vs-card h3 .vsc-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-family: var(--latin); font-size: 15px; font-weight: 800; color: #fff; background: var(--cobalt); }
+.vs-card.is-eng h3 .vsc-ic { background: var(--yellow); color: var(--ink); }
+.vs-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vs-flow span { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; border-radius: 999px; font-size: 13.5px; font-weight: 800; background: rgba(22, 72, 216, 0.08); color: var(--cobalt-ink); }
+.vs-card.is-eng .vs-flow span { background: rgba(246, 195, 22, 0.2); color: #6B4E00; }
+.vs-flow i { font-style: normal; color: #9AA6BD; font-weight: 800; }
+
+/* ============ Program card grid ============ */
+.prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.prog-card { display: flex; flex-direction: column; padding: 28px; border-radius: 26px; background: #fff; border: 1px solid var(--line); box-shadow: var(--sh); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s ease; }
+.prog-card:hover { transform: translateY(-6px); box-shadow: var(--sh-hover); border-color: rgba(22, 72, 216, 0.3); }
+.prog-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.prog-grade { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 999px; background: var(--cobalt); color: #fff; font-size: 12.5px; font-weight: 800; }
+.prog-grade.y { background: var(--yellow); color: var(--ink); }
+.prog-grade.k { background: var(--ink); color: var(--yellow); }
+.prog-num { font-family: var(--latin); font-size: 30px; font-weight: 800; color: rgba(15, 23, 42, 0.12); line-height: 1; }
+.prog-card h3 { font-size: 21px; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 6px; }
+.prog-card > p { font-size: 14.5px; line-height: 1.72; color: var(--muted); margin-bottom: 18px; }
+.prog-list { display: flex; flex-direction: column; gap: 0; margin-top: auto; border-top: 1px solid var(--line); }
+.prog-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.prog-list dt { flex: none; font-size: 13px; color: var(--muted); }
+.prog-list dd { font-size: 13.5px; font-weight: 800; color: var(--text); text-align: right; }
+.subj-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.subj-chips span { padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 800; background: rgba(22, 72, 216, 0.08); color: var(--cobalt-ink); }
+.subj-chips span.e { background: rgba(246, 195, 22, 0.24); color: #6B4E00; }
+.prog-note { margin-top: 22px; font-size: 13.5px; color: var(--muted); text-align: center; }
+
+/* ============ Opening band ============ */
+.open-band { position: relative; overflow: hidden; background: radial-gradient(90% 130% at 100% 0%, #2C64F4 0%, #1648D8 42%, #0D2C8E 100%); color: #fff; }
+.open-band::before { content: ""; position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%; border: 46px solid rgba(255, 255, 255, 0.07); }
+.open-band::after { content: ""; position: absolute; left: -120px; bottom: -190px; width: 380px; height: 380px; border-radius: 50%; background: rgba(246, 195, 22, 0.18); filter: blur(30px); }
+.open-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
+.open-band .kicker { color: var(--yellow); }
+.open-band .sec-title { color: #fff; }
+.open-band .sec-title mark { background: linear-gradient(transparent 55%, rgba(246, 195, 22, 0.65) 55%); }
+.open-band .sec-sub { color: rgba(232, 240, 255, 0.82); }
+.open-date { display: inline-flex; align-items: baseline; gap: 12px; margin: 4px 0 22px; padding: 12px 20px; border-radius: 16px; background: var(--yellow); color: var(--ink); }
+.open-date strong { font-family: var(--latin); font-size: clamp(34px, 3.6vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.open-date span { font-family: var(--latin); font-size: 15px; font-weight: 800; letter-spacing: 0.14em; }
+.open-table { width: 100%; border-collapse: collapse; margin-top: 26px; }
+.open-table th, .open-table td { padding: 14px 2px; border-top: 1px solid rgba(255, 255, 255, 0.16); text-align: left; vertical-align: top; }
+.open-table tr:last-child th, .open-table tr:last-child td { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+.open-table th { width: 92px; font-size: 14px; font-weight: 600; color: rgba(232, 240, 255, 0.66); }
+.open-table td { font-size: 15.5px; font-weight: 800; }
+.open-card { position: relative; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.5); }
+.open-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.open-card figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 20px 16px; background: linear-gradient(to top, rgba(11, 36, 112, 0.9), transparent); font-size: 13.5px; font-weight: 700; color: #fff; }
+.open-band .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* ============ Space ============ */
+.space-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.space-item { position: relative; overflow: hidden; border-radius: 26px; background: var(--bg); border: 1px solid var(--line); box-shadow: var(--sh); }
+.space-item img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; transition: transform 0.7s var(--ease); }
+.space-item:hover img { transform: scale(1.06); }
+.space-item figcaption { padding: 16px 18px 18px; }
+.space-item strong { display: block; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
+.space-item span { font-size: 13px; color: var(--muted); }
+.space-item.tall img { aspect-ratio: 4 / 3.4; object-position: 50% 30%; }
+
+/* ============ Location ============ */
+.loc-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: stretch; }
+.loc-card { padding: clamp(26px, 3vw, 38px); border-radius: 28px; background: #fff; border: 1px solid var(--line); box-shadow: var(--sh); }
+.loc-card h3 { font-size: 22px; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 14px; }
+.loc-list div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); }
+.loc-list dt { flex: none; min-width: 80px; font-size: 13.5px; color: var(--muted); }
+.loc-list dd { font-size: 15px; font-weight: 800; color: var(--text); text-align: right; line-height: 1.5; }
+.loc-list dd a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+.loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.loc-actions .btn { flex: 1 1 auto; }
+.loc-side { display: flex; flex-direction: column; gap: 14px; }
+.info-tile { padding: 22px 24px; border-radius: 22px; background: var(--cobalt); color: #fff; }
+.info-tile.y { background: var(--yellow); color: var(--ink); }
+.info-tile.k { background: var(--ink); color: #fff; }
+.info-tile strong { display: flex; align-items: center; gap: 8px; font-size: 16.5px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 4px; }
+.info-tile p { font-size: 14px; line-height: 1.7; opacity: 0.86; }
+
+/* Footer */
+.ftr { background: var(--ink); color: #fff; padding: 54px 0 42px; }
+.ftr-in { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 30px; align-items: start; }
+.ftr-logo { height: 64px; width: auto; margin-bottom: 12px; }
+.ftr-brand p { font-size: 13.5px; color: rgba(255, 255, 255, 0.58); }
+.ftr-info p { font-size: 13px; color: rgba(255, 255, 255, 0.58); line-height: 1.75; }
+.ftr-info a { color: var(--yellow); font-weight: 800; font-size: 16px; }
+.ftr-info .copy { margin-top: 12px; font-size: 12px; color: rgba(255, 255, 255, 0.32); }
+.ftr-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ftr-nav > a { min-height: 30px; display: inline-flex; align-items: center; font-size: 14px; color: rgba(255, 255, 255, 0.72); }
+.ftr-nav > a:hover { color: var(--yellow); }
+.ftr-vers { display: flex; gap: 6px; margin-top: 10px; }
+.ftr-vers a { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); font-family: var(--latin); font-size: 12.5px; font-weight: 800; color: rgba(255, 255, 255, 0.72); }
+.ftr-vers a[aria-current="page"] { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+
+/* Mobile CTA */
+.mcta { display: none; position: fixed; inset: auto 0 0 0; z-index: 70; align-items: center; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.95); border-top: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.mcta .btn { flex: 1; min-height: 50px; padding: 0 10px; font-size: 14.5px; }
+.mcta .btn-cobalt { flex: 1.6; }
+
+/* Responsive */
+@media (max-width: 1180px) { .nav { display: none; } .hdr-cta { display: none; } }
+@media (max-width: 980px) {
+  .hero { padding-top: 104px; }
+  .hero-in { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { min-height: 0; padding: 12px 14px 6px; }
+  .hero-card { width: min(100%, 430px); transform: none; }
+  .hero-card img { aspect-ratio: 4 / 3.4; }
+  .fb-1 { left: 0; } .fb-3 { left: 0; } .fb-2 { right: 0; } .fb-4 { right: 0; }
+  .panel { grid-template-columns: 1fr; }
+  .panel-visual { min-height: 280px; }
+  .pv-title { margin-bottom: 18px; }
+  .pv-art { height: 90px; }
+  .prog-grid { grid-template-columns: 1fr; }
+  .open-in { grid-template-columns: 1fr; }
+  .open-card { order: -1; }
+  .space-grid { grid-template-columns: 1fr 1fr; }
+  .space-item:first-child { grid-column: 1 / -1; }
+  .loc-grid { grid-template-columns: 1fr; }
+  .ftr-in { grid-template-columns: 1fr 1fr; }
+  .ftr-nav { grid-column: 1 / -1; align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 4px 18px; }
+  .ftr-vers { margin-top: 0; }
+}
+@media (min-width: 861px) { body { padding-bottom: 0; } }
+@media (max-width: 860px) { .mcta { display: flex; } }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 40px); }
+  html { scroll-padding-top: 74px; }
+  .hdr-in { height: 66px; }
+  .brand-ico { width: 32px; height: 32px; }
+  .brand-name { font-size: 17.5px; }
+  .versions a { min-width: 34px; height: 30px; padding: 0 8px; font-size: 12px; }
+  .hero { padding: 92px 0 44px; }
+  .eyebrow { font-size: 12px; padding: 7px 13px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(38px, 11.5vw, 52px); margin-bottom: 20px; }
+  .cta-row { flex-direction: column; align-items: stretch; margin-bottom: 26px; }
+  .cta-row .btn { width: 100%; }
+  .hero-visual { padding: 6px 6px 0; }
+  .fbadge { padding: 9px 12px 9px 9px; border-radius: 14px; }
+  .fbadge .ic { width: 32px; height: 32px; border-radius: 9px; font-size: 15px; }
+  .fbadge b { font-size: 12.5px; } .fbadge span { font-size: 10.5px; }
+  .tracks-top { align-items: flex-start; }
+  .tabs { width: 100%; }
+  .tab { flex: 1; justify-content: center; padding: 0 10px; font-size: 14.5px; }
+  .stage { border-radius: 24px; }
+  .panel-visual { padding: 24px 22px; min-height: 240px; }
+  .panel-detail { padding: 22px 18px; }
+  .pd-steps li { padding: 13px 13px; gap: 12px; }
+  .vs-grid { grid-template-columns: 1fr; }
+  .open-table th { width: 78px; font-size: 13px; }
+  .open-table td { font-size: 14.5px; }
+  .space-grid { grid-template-columns: 1fr; }
+  .space-item:first-child { grid-column: auto; }
+  .loc-list div { flex-direction: column; gap: 3px; }
+  .loc-list dd { text-align: left; }
+  .loc-actions .btn { flex: 1 1 100%; }
+  .ftr-in { grid-template-columns: 1fr; gap: 22px; }
+  .ftr-nav { grid-column: auto; }
+  .ftr-logo { height: 56px; }
+}
+@media (max-width: 380px) { .hero h1 { font-size: 36px; } .fbadge span { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .hero h1 .hl::before, .hero h1 .hl-y::after { transform: none !important; animation: none !important; }
+  .hero h1 .hl-y::after { transform: none !important; }
+  .blob, .fbadge, .hero-card img { animation: none; }
+  .art-line, .art-line-2 { stroke-dashoffset: 0; animation: none; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}.panel[hidden]{display:grid}.tabs{display:none}.hero h1 .hl::before{transform:skewX(-6deg)}.hero h1 .hl-y::after{transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="../" class="brand" aria-label="몬스터영수학원 메인 홈페이지">
+      <img src="../logo-icon.png" alt="" class="brand-ico" width="36" height="36">
+      <span class="brand-name">몬스터<em>영수</em>학원</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#tracks">수학·영어</a>
+      <a href="#program">과정 안내</a>
+      <a href="#opening">2027 개강</a>
+      <a href="#space">학원 공간</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+    <div class="hdr-right">
+      <nav class="versions" aria-label="시안 버전 이동">
+        <a href="../">메인</a>
+        <a href="../v1/">V1</a>
+        <a href="./" aria-current="page">V2</a>
+        <a href="../v3/">V3</a>
+      </nav>
+      <a href="tel:0512012345" class="btn btn-cobalt hdr-cta">051-201-2345</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-blobs" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+    <div class="hero-dots" aria-hidden="true"></div>
+
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">괴정동 · 사하역 6번 출구 22m · 초·중·고 영어·수학</p>
+        <h1>수학·영어,<br><span class="hl">둘 다</span> <span class="hl-y">제대로.</span></h1>
+        <p class="hero-lead">
+          원리로 푸는 수학, 뼈대로 읽는 영어.
+          <strong>초등 기초부터 내신·수능까지</strong> 두 과목 모두 밀착 지도하는 괴정동 영수 전문 학원입니다.
+        </p>
+        <div class="cta-row">
+          <a href="tel:0512012345" class="btn btn-cobalt">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            전화 상담 051-201-2345
+          </a>
+          <a href="#tracks" class="btn btn-ghost">
+            수학 vs 영어 비교하기
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <ul class="hero-pills">
+          <li><b>2027. 1. 11</b> 초등 전학년 개강</li>
+          <li><b>1:1</b> 레벨테스트 후 반 배정</li>
+          <li><b>단과·병행</b> 영수 선택 가능</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="../academy-front.jpg" alt="몬스터영수학원 건물 외관과 간판 (주간)" fetchpriority="high" width="2048" height="946">
+          <div class="hero-card-text">
+            <span>MONSTER ACADEMY · SAHA</span>
+            <strong>사하역 6번 출구 22m<br>일동지엔닌 상가 2층</strong>
+            <p>낙동대로 301, 2층 상가 211호</p>
+          </div>
+        </div>
+        <div class="fbadge fb-1">
+          <span class="ic" aria-hidden="true">∑</span>
+          <div><b>수학 트랙</b><span>원리 개념 → 유형 정복</span></div>
+        </div>
+        <div class="fbadge fb-yellow fb-2">
+          <span class="ic" aria-hidden="true">Aa</span>
+          <div><b>영어 트랙</b><span>어휘·문법 → 독해</span></div>
+        </div>
+        <div class="fbadge fb-ink fb-3">
+          <span class="ic" aria-hidden="true">1:1</span>
+          <div><b>오답 완전학습</b><span>틀린 문제는 끝까지</span></div>
+        </div>
+        <div class="fbadge fb-yellow fb-4">
+          <span class="ic" aria-hidden="true">✓</span>
+          <div><b>전화 예약 후 방문</b><span>1:1 레벨테스트</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 C 240 90 480 0 720 26 C 960 52 1200 70 1440 22 L1440 70 L0 70 Z" fill="#FFFFFF"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ Tracks ============ -->
+  <section class="section sec-white" id="tracks">
+    <div class="wrap">
+      <div class="tracks-top">
+        <div class="sec-head reveal">
+          <p class="kicker">Dual Track</p>
+          <h2 class="sec-title">수학은 이렇게, <span class="blue">영어는 이렇게</span></h2>
+          <p class="sec-sub">과목마다 다른 공부법이 있습니다. 버튼을 눌러 수학과 영어, 두 트랙의 학습 설계를 나란히 확인해 보세요.</p>
+        </div>
+        <div class="tabs reveal" role="tablist" aria-label="수학·영어 트랙 선택">
+          <button class="tab" type="button" role="tab" id="tab-math" aria-selected="true" aria-controls="panel-math" tabindex="0"><span class="tab-ic" aria-hidden="true">∑</span>수학 트랙</button>
+          <button class="tab tab-eng" type="button" role="tab" id="tab-eng" aria-selected="false" aria-controls="panel-eng" tabindex="-1"><span class="tab-ic" aria-hidden="true">Aa</span>영어 트랙</button>
+        </div>
+      </div>
+
+      <div class="stage reveal">
+        <!-- MATH panel -->
+        <div class="panel panel-math" id="panel-math" role="tabpanel" aria-labelledby="tab-math">
+          <div class="panel-visual">
+            <span class="pv-ghost" aria-hidden="true">MATH</span>
+            <span class="pv-top">MATH · 수학 트랙</span>
+            <h3 class="pv-title">원리에서 실전까지,<br>수학은 이렇게<small>원리 개념 → 유형 정복 → 1:1 오답 완전학습</small></h3>
+            <div class="pv-art" aria-hidden="true">
+              <svg viewBox="0 0 420 128" fill="none">
+                <line x1="10" y1="110" x2="410" y2="110" stroke-width="1.5" opacity="0.5"/>
+                <line x1="42" y1="8" x2="42" y2="120" stroke-width="1.5" opacity="0.5"/>
+                <path class="art-line-2" d="M10 84 C 90 84, 120 30, 200 40 C 280 50, 330 96, 410 20"/>
+                <path class="art-line" d="M10 98 C 80 104, 130 88, 190 70 C 250 52, 310 46, 410 12"/>
+                <circle cx="190" cy="70" r="6" fill="#F6C316" stroke="none"/>
+                <circle cx="326" cy="40" r="5" fill="#F6C316" stroke="none"/>
+              </svg>
+            </div>
+            <span class="pv-formula" aria-hidden="true">f(x) = ax² + bx + c</span>
+          </div>
+          <div class="panel-detail">
+            <span class="pd-tag">수학 트랙 · 3단계</span>
+            <h4 class="pd-title">개념을 이해하고, 유형으로 증명합니다.</h4>
+            <ol class="pd-steps">
+              <li>
+                <span class="pd-no" aria-hidden="true">01</span>
+                <div><h4>원리 개념</h4><p>공식만 외우지 않고 ‘왜 그렇게 되는지’를 이해해 개념의 뼈대를 정확히 세웁니다.</p></div>
+              </li>
+              <li>
+                <span class="pd-no" aria-hidden="true">02</span>
+                <div><h4>유형 정복</h4><p>교과서 대표 유형부터 내신·수능 유형까지 반복 적용해 풀이의 흐름을 몸에 익힙니다.</p></div>
+              </li>
+              <li>
+                <span class="pd-no" aria-hidden="true">03</span>
+                <div><h4>1:1 오답 완전학습</h4><p>틀린 문제는 완전히 내 것이 될 때까지 1:1로 다시 짚어 주고 넘어갑니다.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- ENGLISH panel -->
+        <div class="panel panel-eng" id="panel-eng" role="tabpanel" aria-labelledby="tab-eng" hidden>
+          <div class="panel-visual">
+            <span class="pv-ghost" aria-hidden="true">ENG</span>
+            <span class="pv-top">ENGLISH · 영어 트랙</span>
+            <h3 class="pv-title">뼈대에서 실전까지,<br>영어는 이렇게<small>어휘·문법 뼈대 → 내신 서술형·독해 → 수능 실전</small></h3>
+            <div class="pv-art" aria-hidden="true">
+              <svg viewBox="0 0 420 128" fill="none">
+                <line x1="10" y1="110" x2="410" y2="110" stroke-width="1.5" opacity="0.4"/>
+                <path class="art-line-2" d="M16 96 H110 V44 H204 V96 H298 V44 H404"/>
+                <path class="art-line" d="M16 96 H110 M110 96 V44 H204 M204 44 V96 H298 M298 96 V44 H404 V96"/>
+                <circle cx="110" cy="44" r="6" fill="#0F172A" stroke="none"/>
+                <circle cx="298" cy="44" r="6" fill="#0F172A" stroke="none"/>
+              </svg>
+            </div>
+            <span class="pv-formula" aria-hidden="true">Vocabulary · Grammar · Reading · Writing</span>
+          </div>
+          <div class="panel-detail">
+            <span class="pd-tag">영어 트랙 · 3단계</span>
+            <h4 class="pd-title">뼈대를 세우고, 문장으로 증명합니다.</h4>
+            <ol class="pd-steps">
+              <li>
+                <span class="pd-no" aria-hidden="true">01</span>
+                <div><h4>어휘·문법 뼈대</h4><p>단어와 문법의 기본 뼈대를 탄탄히 세워 어떤 문장도 스스로 해석하는 힘을 기릅니다.</p></div>
+              </li>
+              <li>
+                <span class="pd-no" aria-hidden="true">02</span>
+                <div><h4>내신 서술형·독해</h4><p>교과서와 기출을 바탕으로 내신 유형, 서술형, 독해를 단계별로 훈련합니다.</p></div>
+              </li>
+              <li>
+                <span class="pd-no" aria-hidden="true">03</span>
+                <div><h4>수능 실전</h4><p>고등으로 이어지는 독해력과 모의고사·수능 실전 감각을 목표에 맞게 완성합니다.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-grid">
+        <article class="vs-card reveal">
+          <h3><span class="vsc-ic" aria-hidden="true">∑</span>수학 트랙 한눈에</h3>
+          <p class="vs-flow"><span>원리 개념</span><i aria-hidden="true">→</i><span>유형 정복</span><i aria-hidden="true">→</i><span>1:1 오답 완전학습</span></p>
+        </article>
+        <article class="vs-card is-eng reveal" style="--d:.08s">
+          <h3><span class="vsc-ic" aria-hidden="true">Aa</span>영어 트랙 한눈에</h3>
+          <p class="vs-flow"><span>어휘·문법 뼈대</span><i aria-hidden="true">→</i><span>내신 서술형·독해</span><i aria-hidden="true">→</i><span>수능 실전</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Program ============ -->
+  <section class="section sec-bg" id="program">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Program</p>
+        <h2 class="sec-title">초·중·고, <mark>한 흐름으로</mark></h2>
+        <p class="sec-sub">모든 과정은 레벨테스트 후 아이 수준에 맞는 반으로 배정됩니다. 세부 시간표와 교습비는 상담 시 안내해 드립니다.</p>
+      </div>
+      <div class="prog-grid">
+        <article class="prog-card reveal">
+          <div class="prog-top"><span class="prog-grade">초등부 · 1~6학년</span><span class="prog-num" aria-hidden="true">01</span></div>
+          <div class="subj-chips"><span>수학</span><span class="e">영어</span></div>
+          <h3>기초와 공부 습관을 세우는 시작</h3>
+          <p>영어·수학의 기본기와 올바른 공부 습관을 세우는 초등 과정입니다. 2027년 1월 11일(월) 새해 개강합니다.</p>
+          <dl class="prog-list">
+            <div><dt>수학</dt><dd>연산 정확도 · 서술형 사고력</dd></div>
+            <div><dt>영어</dt><dd>파닉스 · 기초 문법 · 어휘 습관</dd></div>
+            <div><dt>개강</dt><dd>2027년 1월 11일(월)</dd></div>
+          </dl>
+        </article>
+        <article class="prog-card reveal" style="--d:.08s">
+          <div class="prog-top"><span class="prog-grade y">중등부 · 내신</span><span class="prog-num" aria-hidden="true">02</span></div>
+          <div class="subj-chips"><span>수학</span><span class="e">영어</span></div>
+          <h3>고등으로 이어지는 개념과 내신 대비</h3>
+          <p>중등 내신 대비와 고등 수학으로 이어지는 개념 완성을 함께 관리합니다. 상시 레벨테스트로 반을 배정합니다.</p>
+          <dl class="prog-list">
+            <div><dt>수학</dt><dd>개념 완성 · 유형 반복 · 내신 실전</dd></div>
+            <div><dt>영어</dt><dd>사하구 인근 중학교 교과서·기출</dd></div>
+            <div><dt>상담</dt><dd>상시 레벨테스트 및 반 배정</dd></div>
+          </dl>
+        </article>
+        <article class="prog-card reveal" style="--d:.16s">
+          <div class="prog-top"><span class="prog-grade k">고등부 · 내신·수능</span><span class="prog-num" aria-hidden="true">03</span></div>
+          <div class="subj-chips"><span>수학</span><span class="e">영어</span></div>
+          <h3>내신과 수능을 한 흐름으로</h3>
+          <p>사하구·부산권 고교 내신과 모의고사, 수능 실전까지 목표에 맞춰 지도합니다.</p>
+          <dl class="prog-list">
+            <div><dt>목표</dt><dd>내신 등급 향상 · 수능 실전 대비</dd></div>
+            <div><dt>범위</dt><dd>사하구·부산권 고교 내신 및 모의고사</dd></div>
+            <div><dt>상담</dt><dd>학생부·목표 대학 맞춤 상담</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="prog-note reveal">※ 교습 과목: 영어 · 수학 | 단과 또는 영·수 병행 가능 | 세부 교습비는 학원 내 게시 및 상담 시 안내</p>
+    </div>
+  </section>
+
+  <!-- ============ Opening ============ -->
+  <section class="section open-band" id="opening">
+    <div class="wrap open-in">
+      <div class="reveal">
+        <p class="kicker">2027 New Semester</p>
+        <h2 class="sec-title">2027 새해,<br><mark>초등 전학년</mark> 개강반</h2>
+        <div class="open-date"><strong>2027.01.11</strong><span>MON · OPEN</span></div>
+        <p class="sec-sub">새 학기가 시작되기 전, 겨울방학 동안 영어·수학 기본기와 올바른 공부 습관을 세우는 가장 좋은 타이밍입니다.</p>
+        <table class="open-table">
+          <tbody>
+            <tr><th scope="row">모집 대상</th><td>초등학교 1학년 ~ 6학년 전학년</td></tr>
+            <tr><th scope="row">교습 과목</th><td>영어 · 수학 (단과 또는 영·수 병행 가능)</td></tr>
+            <tr><th scope="row">개강 일정</th><td>2027년 1월 11일(월)</td></tr>
+            <tr><th scope="row">입학 상담</th><td>전화 예약 후 방문 1:1 레벨테스트 진행</td></tr>
+          </tbody>
+        </table>
+        <div class="btn-row">
+          <a href="tel:0512012345" class="btn btn-yellow">개강반 상담 예약 051-201-2345</a>
+          <a href="#location" class="btn btn-outline-white">오시는 길 보기</a>
+        </div>
+      </div>
+      <figure class="open-card reveal" style="--d:.1s">
+        <img src="../coaching.png" alt="책과 펜, 스탠드 조명이 놓인 공부 책상" loading="lazy" width="1344" height="756">
+        <figcaption>새 학기 전, 스스로 공부하는 습관을 만드는 겨울방학</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Space ============ -->
+  <section class="section sec-white" id="space">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Inside Monster</p>
+        <h2 class="sec-title">직접 확인하는 <span class="blue">몬스터영수학원</span></h2>
+        <p class="sec-sub">사하역 6번 출구에서 22m, 일동지엔닌 상가 2층에 자리한 학원의 실제 모습입니다.</p>
+      </div>
+      <div class="space-grid">
+        <figure class="space-item reveal">
+          <img src="../academy-lobby.jpg" alt="몬스터영수학원 인포 데스크와 로비 내부" loading="lazy" width="2048" height="946">
+          <figcaption><strong>인포 데스크 · 로비</strong><span>상담과 안내가 이루어지는 학원 입구</span></figcaption>
+        </figure>
+        <figure class="space-item reveal" style="--d:.08s">
+          <img src="../academy-front.jpg" alt="몬스터영수학원 건물 외관과 간판 (주간)" loading="lazy" width="2048" height="946">
+          <figcaption><strong>주간 외관 · 정면 간판</strong><span>낙동대로 301, 일동지엔닌 2층</span></figcaption>
+        </figure>
+        <figure class="space-item tall reveal" style="--d:.16s">
+          <img src="../academy-sign-night.jpg" alt="몬스터영수학원 야간 돌출 간판" loading="lazy" width="946" height="2048">
+          <figcaption><strong>야간 돌출 간판</strong><span>사하역 방향에서 쉽게 찾는 간판</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Location ============ -->
+  <section class="section sec-bg" id="location">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Visit &amp; Consult</p>
+        <h2 class="sec-title">사하역 6번 출구 <span class="blue">22m</span>, 통원이 편리합니다</h2>
+        <p class="sec-sub">부산 지하철 1호선 사하역 6번 출구 바로 앞(22m)에 위치해 있습니다.</p>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <h3>몬스터영수학원</h3>
+          <dl class="loc-list">
+            <div><dt>도로명 주소</dt><dd>부산 사하구 낙동대로 301, 2층 상가 211호</dd></div>
+            <div><dt>건물 안내</dt><dd>괴정동 일동지엔닌 상가 2층</dd></div>
+            <div><dt>지하철</dt><dd>1호선 사하역 6번 출구 22m</dd></div>
+            <div><dt>휴무 안내</dt><dd>매주 일요일 휴무</dd></div>
+            <div><dt>전화 상담</dt><dd><a href="tel:0512012345">051-201-2345</a></dd></div>
+          </dl>
+          <div class="loc-actions">
+            <a href="tel:0512012345" class="btn btn-cobalt">051-201-2345 전화 걸기</a>
+            <a href="https://map.naver.com/p/entry/place/2035613764" target="_blank" rel="noopener" class="btn btn-ghost">네이버 지도</a>
+            <a href="https://place.map.kakao.com/352023518" target="_blank" rel="noopener" class="btn btn-ghost">카카오맵</a>
+          </div>
+        </div>
+        <div class="loc-side reveal" style="--d:.1s">
+          <div class="info-tile y">
+            <strong>전화 예약 후 방문 1:1 레벨테스트</strong>
+            <p>입학 전 현재 학습 상태와 취약 단원을 파악해 아이 수준에 맞는 반과 교재로 배정합니다.</p>
+          </div>
+          <div class="info-tile">
+            <strong>상시 레벨테스트 · 학기 중 등록 가능</strong>
+            <p>학기 중 등록 가능 여부와 반별 정원은 전화 상담 시 안내해 드립니다. 세부 시간표와 교습비도 상담 시 안내합니다.</p>
+          </div>
+          <div class="info-tile k">
+            <strong>초·중·고 영어·수학 전문</strong>
+            <p>사하구 인근 중학교·고등학교 내신과 모의고사, 수능 실전까지 목표에 맞춰 지도합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <img src="../logo-mark.png" alt="몬스터영수학원" class="ftr-logo" width="560" height="312" loading="lazy">
+      <p>초·중·고 영어·수학 전문<br>괴정동 몬스터영수학원 · V2 스마트 모던 에듀</p>
+    </div>
+    <div class="ftr-info">
+      <p>학원설립·운영등록번호: 제3000036111호 | 교습과목: 영어, 수학</p>
+      <p>부산광역시 사하구 낙동대로 301, 2층 상가 211호 (괴정동, 일동지엔닌)</p>
+      <p><a href="tel:0512012345">051-201-2345</a></p>
+      <p class="copy">© 2026 몬스터영수학원. All rights reserved.</p>
+    </div>
+    <nav class="ftr-nav" aria-label="바닥글 메뉴">
+      <a href="#tracks">수학·영어</a>
+      <a href="#program">과정 안내</a>
+      <a href="#opening">2027 개강</a>
+      <a href="#space">학원 공간</a>
+      <a href="#location">오시는 길</a>
+      <div class="ftr-vers" aria-label="다른 시안">
+        <a href="../">메인</a>
+        <a href="../v1/">V1</a>
+        <a href="./" aria-current="page">V2</a>
+        <a href="../v3/">V3</a>
+      </div>
+    </nav>
+  </div>
+</footer>
+
+<nav class="mcta" aria-label="빠른 상담">
+  <a href="tel:0512012345" class="btn btn-cobalt">전화 상담 051-201-2345</a>
+  <a href="#tracks" class="btn btn-ghost">트랙 보기</a>
+</nav>
+
+<script>
+(function () {
+  var hdr = document.getElementById('hdr');
+  var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Tabs: 수학 / 영어 ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.id !== tab.getAttribute('aria-controls');
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); select(next, true); }
+    });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

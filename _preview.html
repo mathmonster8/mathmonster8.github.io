@@ -17,6 +17,14 @@ const f=document.getElementById('f');
 if(p.get('u'))f.src=p.get('u');
 if(p.get('h'))f.style.height=p.get('h')+'px';
 if(p.get('w'))f.style.width=p.get('w')+'px';
+f.addEventListener('load',function(){
+  try{
+    const d=f.contentDocument;
+    const s=d.createElement('style');
+    s.textContent='html{scrollbar-width:none;-ms-overflow-style:none}::-webkit-scrollbar{width:0;height:0;display:none}';
+    d.head.appendChild(s);
+  }catch(e){}
+});
 </script>
 </body>
 </html>

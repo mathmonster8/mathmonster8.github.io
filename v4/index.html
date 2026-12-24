@@ -1070,5 +1070,35 @@ body.lb-open { overflow: hidden; }
   }
 })();
 </script>
+
+<!-- 방문자 집계: Abacus(무료·쿠키 없음·화면 표시 없음·세션당 1회) -->
+<script>
+(function () {
+  try {
+    if (location.protocol === 'file:' || navigator.webdriver) return;
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    if (document.visibilityState === 'prerender') return;
+    if (/(^|[?&])nocount\b/.test(location.search)) return;
+    var ua = navigator.userAgent || '';
+    if (/bot|crawler|spider|slurp|bingpreview|facebookexternalhit|kakaotalk-scrap|daumoa|yeti|headless/i.test(ua)) return;
+    var ss = window.sessionStorage;
+    if (ss.getItem('ma_visit_counted')) return;
+    ss.setItem('ma_visit_counted', '1');
+    var day;
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var o = {};
+      for (var i = 0; i < p.length; i++) o[p[i].type] = p[i].value;
+      day = o.year + '-' + o.month + '-' + o.day;
+    } catch (err) {
+      day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+    var base = 'https://abacus.jasoncameron.dev/hit/mathmonster8.github.io/';
+    var opts = { mode: 'cors', cache: 'no-store', keepalive: true, referrerPolicy: 'no-referrer' };
+    fetch(base + 'ma-total', opts).catch(function () {});
+    fetch(base + 'ma-d-' + day, opts).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

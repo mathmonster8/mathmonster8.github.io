@@ -19,14 +19,14 @@
 <meta property="og:title" content="몬스터영수학원 | 괴정동·사하역 초·중·고 영어·수학">
 <meta property="og:description" content="괴정동 영수, 기준을 바꾸다. 성적의 흐름을 바꾸는 1:1 초·중·고 영어·수학. 2027년 1월 11일 초등 3학년~6학년 새해 개강. 8년 이상 장기 수강생 인서울 명문대 합격률 99%. 상담 051-201-2345">
 <meta property="og:url" content="https://mathmonster8.github.io/v4/">
-<meta property="og:image" content="https://mathmonster8.github.io/academy-lobby.jpg">
-<meta property="og:image:width" content="2048">
-<meta property="og:image:height" content="946">
+<meta property="og:image" content="https://mathmonster8.github.io/academy-lobby-real.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="739">
 <meta property="og:image:alt" content="몬스터영수학원 인포 데스크 및 로비">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="몬스터영수학원 | 괴정동·사하역 초·중·고 영어·수학">
 <meta name="twitter:description" content="괴정동 영수, 기준을 바꾸다. 성적의 흐름을 바꾸는 1:1 초·중·고 영어·수학. 2027년 1월 11일 초등 3학년~6학년 새해 개강. 8년 이상 장기 수강생 인서울 명문대 합격률 99%. 상담 051-201-2345">
-<meta name="twitter:image" content="https://mathmonster8.github.io/academy-lobby.jpg">
+<meta name="twitter:image" content="https://mathmonster8.github.io/academy-lobby-real.jpg">
 
 <script type="application/ld+json">
 {
@@ -36,7 +36,7 @@
   "alternateName": "괴정동 몬스터영수학원",
   "url": "https://mathmonster8.github.io/v4/",
   "logo": "https://mathmonster8.github.io/logo-official.jpg",
-  "image": "https://mathmonster8.github.io/academy-lobby.jpg",
+  "image": "https://mathmonster8.github.io/academy-lobby-real.jpg",
   "description": "부산 사하구 괴정동 사하역 6번 출구 22m 몬스터영수학원. 초·중·고 영어·수학 전문, 초등 3학년~6학년 2027년 1월 11일 개강. 8년 이상 장기 수강생 인서울 명문대 합격률 99%.",
   "telephone": "+82-51-201-2345",
   "address": {
@@ -283,7 +283,8 @@ figure { margin: 0; }
 /* ---------- Gallery ---------- */
 .gal { display: grid; gap: 12px; }
 .gal-item { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: #E9E6DE; cursor: zoom-in; text-align: left; }
-.gal-item img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s var(--ease); }
+.gal-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s var(--ease); }
+.gal-item.gal-main img { aspect-ratio: 2 / 1; }
 .gal-item:hover img { transform: scale(1.03); }
 .gal-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 30px 18px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .66)); color: #fff; }
 .gal-cap b { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
@@ -455,9 +456,9 @@ body.lb-open { overflow: hidden; }
   .step-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .step { padding: 28px 20px; }
 
-  .gal { grid-template-columns: 1.55fr 1fr; gap: 14px; }
-  .gal-item img { aspect-ratio: 16 / 10; }
-  .gal-item.gal-fill img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .gal { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .gal-item.gal-main { grid-column: 1 / -1; }
+  .gal-item.gal-main img { aspect-ratio: 1600 / 739; }
   .gal-cap b { font-size: 16px; }
 
   .faq { max-width: 780px; margin-inline: auto; }
@@ -804,16 +805,20 @@ body.lb-open { overflow: hidden; }
   <div class="container">
     <div class="sec-head" data-reveal>
       <h2 class="sec-title">직접 확인하는<br>학원 공간</h2>
-      <p class="sec-desc">사하역 6번 출구에서 22m, 일동지엔닌 상가 2층. 상담과 안내가 이루어지는 인포 데스크 · 로비와 학습 분위기를 사진으로 확인하세요. 사진을 누르면 크게 볼 수 있습니다.</p>
+      <p class="sec-desc">사하역 6번 출구에서 22m, 일동지엔닌 상가 2층. 상담과 안내가 이루어지는 인포 데스크 · 로비, 칠판 강의실, 1인 자습실까지 실제 학원 공간을 사진으로 확인하세요. 사진을 누르면 크게 볼 수 있습니다.</p>
     </div>
     <div class="gal">
-      <button class="gal-item" type="button" data-src="../academy-lobby.jpg" data-cap="인포 데스크 · 로비 — 상담과 안내가 이루어지는 학원 입구" data-reveal>
-        <img src="../academy-lobby.jpg" alt="몬스터영수학원 인포 데스크와 로비" width="2048" height="946" loading="lazy">
+      <button class="gal-item gal-main" type="button" data-src="../academy-lobby-real.jpg" data-cap="인포 데스크 · 로비 — 상담과 안내가 이루어지는 학원 입구" data-reveal>
+        <img src="../academy-lobby-real.jpg" alt="몬스터영수학원 로고 벽면과 인포 데스크가 있는 로비" width="1600" height="739" loading="lazy">
         <span class="gal-cap"><b>인포 데스크 · 로비</b><small>상담과 안내가 이루어지는 학원 입구</small></span>
       </button>
-      <button class="gal-item gal-fill" type="button" data-src="../study-room.jpg" data-cap="학습 분위기 — 스스로 공부에 집중하는 조용한 자습 공간" data-reveal>
-        <img src="../study-room.jpg" alt="쾌적하게 정돈된 자습 공간의 책상과 학습 자료" width="1344" height="756" loading="lazy">
-        <span class="gal-cap"><b>학습 분위기</b><small>스스로 공부에 집중하는 조용한 자습 공간</small></span>
+      <button class="gal-item" type="button" data-src="../classroom-real.jpg" data-cap="강의실 — 칠판 강의와 2인 책상 배치로 집중을 돕는 수업 공간" data-reveal>
+        <img src="../classroom-real.jpg" alt="칠판과 2인 책상이 정돈된 몬스터영수학원 강의실" width="1600" height="739" loading="lazy">
+        <span class="gal-cap"><b>강의실</b><small>칠판 강의와 2인 책상 배치</small></span>
+      </button>
+      <button class="gal-item" type="button" data-src="../study-room-real.jpg" data-cap="1인 자습실 — 칸막이 1인 책상에서 스스로 공부에 집중하는 자습 공간" data-reveal>
+        <img src="../study-room-real.jpg" alt="칸막이 1인 책상이 줄지어 놓인 몬스터영수학원 1인 자습실" width="1600" height="739" loading="lazy">
+        <span class="gal-cap"><b>1인 자습실</b><small>칸막이 1인 책상으로 집중하는 자습 공간</small></span>
       </button>
     </div>
   </div>

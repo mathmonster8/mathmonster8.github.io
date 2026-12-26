@@ -303,7 +303,7 @@ body.lb-open { overflow: hidden; }
 .dir-card { position: relative; display: grid; grid-template-columns: 84px 1fr; column-gap: 14px; align-items: start; max-width: 860px; margin: 0 auto; padding: 26px 22px 24px; background: #fff; border-radius: var(--radius); box-shadow: 0 14px 34px -24px rgba(0, 0, 0, .28); }
 .dir-card::before { content: ""; position: absolute; left: 22px; top: 0; width: 44px; height: 4px; border-radius: 0 0 4px 4px; background: var(--yellow); }
 .dir-photo { grid-column: 1; grid-row: 1; width: 84px; height: 84px; border-radius: 26px; overflow: hidden; background: #E9E6DE; box-shadow: 0 0 0 1px var(--line), 0 10px 22px -14px rgba(0, 0, 0, .35); }
-.dir-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.dir-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transform: scale(1.75); transform-origin: 58% 14%; }
 .dir-kicker { grid-column: 2; grid-row: 1; align-self: center; justify-self: start; display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--yellow-soft); color: var(--gold-ink); font-size: 12px; font-weight: 800; letter-spacing: .04em; line-height: 1.4; }
 .dir-quote { grid-column: 1 / -1; margin-top: 18px; font-size: clamp(20px, 5.4vw, 26px); line-height: 1.42; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
 .dir-quote em { font-style: normal; background: linear-gradient(transparent 62%, rgba(246, 195, 22, .5) 62%); }

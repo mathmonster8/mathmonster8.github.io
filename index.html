@@ -120,7 +120,7 @@ figure { margin: 0; }
 .hd.scrolled { background: rgba(11, 14, 21, .94); box-shadow: 0 12px 28px -16px rgba(0, 0, 0, .65); }
 .hd-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 100%; }
 .logo { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
-.logo img { height: 46px; width: auto; }
+.logo img { height: 46px; width: auto; max-width: none; object-fit: contain; }
 
 .gnb {
   position: absolute; top: 100%; left: 0; right: 0;
@@ -453,12 +453,16 @@ figure { margin: 0; }
 .track-yellow .flow i { color: var(--charcoal); }
 .track-note { margin: 16px auto 0; max-width: 560px; text-align: center; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 .track-lead { margin-top: 8px; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .72); }
-.steps-list.steps-8 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-.steps-list.steps-8 li { display: block; padding: 14px 13px 13px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; background: rgba(255, 255, 255, .05); }
-.steps-list.steps-8 li:first-child { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .13); }
-.steps-list.steps-8 .num { display: block; margin-bottom: 5px; font-size: 12.5px; }
-.steps-list.steps-8 b { display: block; font-size: 15.5px; line-height: 1.4; }
-.steps-list.steps-8 p { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: rgba(255, 255, 255, .7); }
+.track-yellow .track-lead { color: rgba(43, 43, 43, .76); }
+.steps-list.steps-8, .steps-list.steps-7 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.steps-list.steps-8 li, .steps-list.steps-7 li { display: block; padding: 14px 13px 13px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; background: rgba(255, 255, 255, .05); }
+.steps-list.steps-8 li:first-child, .steps-list.steps-7 li:first-child { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .13); }
+.steps-list.steps-8 .num, .steps-list.steps-7 .num { display: block; margin-bottom: 5px; font-size: 12.5px; }
+.steps-list.steps-8 b, .steps-list.steps-7 b { display: block; font-size: 15.5px; line-height: 1.4; }
+.steps-list.steps-8 p, .steps-list.steps-7 p { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: rgba(255, 255, 255, .7); }
+.steps-list.steps-7 li:last-child { grid-column: 1 / -1; }
+.track-yellow .steps-list.steps-7 li { border-color: rgba(43, 43, 43, .16); background: rgba(43, 43, 43, .06); }
+.track-yellow .steps-list.steps-7 p { color: rgba(43, 43, 43, .78); }
 
 /* ---------- Program ---------- */
 .panel-lead { margin: 0 auto 18px; max-width: 600px; text-align: center; font-size: 15px; line-height: 1.65; color: var(--text); }
@@ -726,14 +730,17 @@ body.lb-open { overflow: hidden; }
   .steps-list p { font-size: 15px; }
   .flow { margin-top: 26px; }
   .track-lead { margin-top: 10px; font-size: 15px; }
-  .steps-list.steps-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 24px; }
-  .steps-list.steps-8 li { padding: 4px 20px; border: 0; border-left: 1px solid rgba(255, 255, 255, .14); border-radius: 0; background: none; }
-  .steps-list.steps-8 li:first-child { padding-top: 4px; padding-left: 0; border-top: 0; border-left: 0; }
-  .steps-list.steps-8 li:nth-child(4n+1) { border-left: 0; padding-left: 0; }
-  .steps-list.steps-8 li:nth-child(n+5) { margin-top: 16px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); }
-  .steps-list.steps-8 .num { margin-bottom: 7px; font-size: 14px; }
-  .steps-list.steps-8 b { font-size: 17px; }
-  .steps-list.steps-8 p { font-size: 14px; line-height: 1.6; }
+  .steps-list.steps-8, .steps-list.steps-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 24px; }
+  .steps-list.steps-8 li, .steps-list.steps-7 li { padding: 4px 20px; border: 0; border-left: 1px solid rgba(255, 255, 255, .14); border-radius: 0; background: none; }
+  .steps-list.steps-8 li:first-child, .steps-list.steps-7 li:first-child { padding-top: 4px; padding-left: 0; border-top: 0; border-left: 0; }
+  .steps-list.steps-8 li:nth-child(4n+1), .steps-list.steps-7 li:nth-child(4n+1) { border-left: 0; padding-left: 0; }
+  .steps-list.steps-8 li:nth-child(n+5), .steps-list.steps-7 li:nth-child(n+5) { margin-top: 16px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .steps-list.steps-8 .num, .steps-list.steps-7 .num { margin-bottom: 7px; font-size: 14px; }
+  .steps-list.steps-8 b, .steps-list.steps-7 b { font-size: 17px; }
+  .steps-list.steps-8 p, .steps-list.steps-7 p { font-size: 14px; line-height: 1.6; }
+  .track-yellow .steps-list.steps-7 li { border-left-color: rgba(43, 43, 43, .16); background: none; border-radius: 0; }
+  .track-yellow .steps-list.steps-7 li:nth-child(n+5) { border-top-color: rgba(43, 43, 43, .16); }
+  .steps-list.steps-7 li:last-child { grid-column: span 2; }
 
   .grade-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   .gcard { padding: 28px 26px 12px; }
@@ -800,7 +807,7 @@ body.lb-open { overflow: hidden; }
 @media (min-width: 1181px) {
   .hd-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 24px; }
   .logo { justify-self: start; }
-  .gnb { position: static; display: flex; flex-direction: row; align-items: center; justify-content: center; justify-self: center; gap: 26px; margin-left: 0; padding: 0; background: transparent; border: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+  .gnb { position: static; display: flex; flex-direction: row; align-items: center; justify-content: center; justify-self: center; gap: 14px; margin-left: 0; padding: 0; background: transparent; border: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
   .gnb a { padding: 8px 0; border: 0; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .76); white-space: nowrap; transition: color .2s; }
   .gnb a:hover { color: #fff; }
   .gnb a.gnb-cta { display: none; }
@@ -810,7 +817,7 @@ body.lb-open { overflow: hidden; }
   .gnb a.gnb-reserve:hover { color: var(--yellow-2); }
 }
 @media (min-width: 1181px) and (max-width: 1400px) {
-  .gnb { gap: 15px; }
+  .gnb { gap: 14px; }
   .gnb a { font-size: 14px; }
 }
 @media (min-width: 600px) and (max-width: 859px) {
@@ -897,7 +904,7 @@ body.lb-open { overflow: hidden; }
       <ul class="hero-stats">
         <li><b>1:1</b><span>레벨테스트 후 반 배정</span></li>
         <li><b>90%</b><span>8년 이상 장기 수강생<br>인서울 명문대 합격률</span></li>
-        <li><b>22m</b><span>사하역 6번 출구</span></li>
+        <li><b>무학년</b><span>학년에 관계없이<br>실력 맞춤 수업</span></li>
       </ul>
     </div>
   </div>
@@ -961,12 +968,17 @@ body.lb-open { overflow: hidden; }
         <article class="track track-yellow">
           <p class="tag tag-dark">ENGLISH · 영어 트랙</p>
           <h3>문맥을 꿰뚫는 영어</h3>
-          <ol class="steps-list">
-            <li><span class="num">01</span><b>어휘·문법 뼈대</b><p>단어와 문법의 기본 뼈대를 탄탄히 세워 어떤 문장도 스스로 해석하는 힘을 기릅니다.</p></li>
-            <li><span class="num">02</span><b>내신 서술형·독해</b><p>교과서와 기출을 바탕으로 내신 유형, 서술형, 독해를 단계별로 훈련합니다.</p></li>
-            <li><span class="num">03</span><b>수능 실전</b><p>고등으로 이어지는 독해력과 모의고사·수능 실전 감각을 목표에 맞게 완성합니다.</p></li>
+          <p class="track-lead">엄격한 단어 관리부터 수능까지, 7단계로 빈틈없이 이어지는 몬스터 영어 커리큘럼입니다.</p>
+          <ol class="steps-list steps-7">
+            <li><span class="num">01</span><b>엄격한 단어 관리</b><p>매일 정해진 단어를 외우고 테스트를 통과해야 다음으로 넘어가는 엄격한 관리로, 독해와 문법의 바탕이 되는 어휘력을 쌓습니다.</p></li>
+            <li><span class="num">02</span><b>듣기 연습</b><p>영어 문장을 꾸준히 듣고 따라 말하며 소리로 문장 구조와 표현을 익히는 듣기 연습으로, 듣기 실력과 말하기 감각을 함께 키웁니다.</p></li>
+            <li><span class="num">03</span><b>완벽한 문법 지도</b><p>중등·고등 필수 문법을 체계적으로 정리하고, 왜 그렇게 쓰이는지 원리부터 이해해 실제 문장에 바로 적용하도록 지도합니다.</p></li>
+            <li><span class="num">04</span><b>쉬운 독해 방법</b><p>어휘와 문법을 바탕으로 문장을 구조적으로 끊어 읽고 핵심을 찾아내는 쉬운 독해 방법을 익혀, 긴 지문도 부담 없이 읽어 냅니다.</p></li>
+            <li><span class="num">05</span><b>방대한 문제 풀이</b><p>교과서 대표 유형부터 내신·수능 기출까지 충분한 문제량을 반복해서 풀며, 어떤 유형이 나와도 흔들리지 않는 실전 감각을 만듭니다.</p></li>
+            <li><span class="num">06</span><b>완벽한 내신 대비</b><p>학교별 출제 경향과 교과서·기출을 분석해 시험 범위를 빈틈없이 정리하고, 서술형 문항까지 대비해 내신 만점을 목표로 합니다.</p></li>
+            <li><span class="num">07</span><b>수능까지 연결</b><p>내신에서 다진 어휘·문법·독해 실력을 모의고사와 수능 실전으로 연결해, 목표 대학까지 이어지는 영어 실력을 완성합니다.</p></li>
           </ol>
-          <p class="flow">어휘·문법 뼈대<i>→</i>내신 서술형·독해<i>→</i>수능 실전</p>
+          <p class="flow">엄격한 단어 관리<i>→</i>듣기 연습<i>→</i>완벽한 문법 지도<i>→</i>쉬운 독해 방법<i>→</i>방대한 문제 풀이<i>→</i>완벽한 내신 대비<i>→</i>수능까지 연결</p>
         </article>
       </div>
     </div>
@@ -1005,7 +1017,7 @@ body.lb-open { overflow: hidden; }
             <h3>초등 수학</h3>
             <dl>
               <div><dt>핵심 목표</dt><dd>연산 정확도 · 서술형 사고력</dd></div>
-              <div><dt>수업 방식</dt><dd>개념 이해 + 오답 노트 밀착 관리</dd></div>
+              <div><dt>수업 방식</dt><dd>개념 이해 + 풀이노트 밀착 관리</dd></div>
               <div><dt>개강 일정</dt><dd>2027년 1월 11일(월)</dd></div>
             </dl>
           </article>

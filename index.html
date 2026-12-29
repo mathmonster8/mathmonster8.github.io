@@ -452,6 +452,13 @@ figure { margin: 0; }
 .track-yellow .flow { background: rgba(43, 43, 43, .09); }
 .track-yellow .flow i { color: var(--charcoal); }
 .track-note { margin: 16px auto 0; max-width: 560px; text-align: center; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.track-lead { margin-top: 8px; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .72); }
+.steps-list.steps-8 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.steps-list.steps-8 li { display: block; padding: 14px 13px 13px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; background: rgba(255, 255, 255, .05); }
+.steps-list.steps-8 li:first-child { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .13); }
+.steps-list.steps-8 .num { display: block; margin-bottom: 5px; font-size: 12.5px; }
+.steps-list.steps-8 b { display: block; font-size: 15.5px; line-height: 1.4; }
+.steps-list.steps-8 p { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: rgba(255, 255, 255, .7); }
 
 /* ---------- Program ---------- */
 .panel-lead { margin: 0 auto 18px; max-width: 600px; text-align: center; font-size: 15px; line-height: 1.65; color: var(--text); }
@@ -718,6 +725,15 @@ body.lb-open { overflow: hidden; }
   .steps-list b { display: block; font-size: 18px; }
   .steps-list p { font-size: 15px; }
   .flow { margin-top: 26px; }
+  .track-lead { margin-top: 10px; font-size: 15px; }
+  .steps-list.steps-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 24px; }
+  .steps-list.steps-8 li { padding: 4px 20px; border: 0; border-left: 1px solid rgba(255, 255, 255, .14); border-radius: 0; background: none; }
+  .steps-list.steps-8 li:first-child { padding-top: 4px; padding-left: 0; border-top: 0; border-left: 0; }
+  .steps-list.steps-8 li:nth-child(4n+1) { border-left: 0; padding-left: 0; }
+  .steps-list.steps-8 li:nth-child(n+5) { margin-top: 16px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .steps-list.steps-8 .num { margin-bottom: 7px; font-size: 14px; }
+  .steps-list.steps-8 b { font-size: 17px; }
+  .steps-list.steps-8 p { font-size: 14px; line-height: 1.6; }
 
   .grade-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   .gcard { padding: 28px 26px 12px; }
@@ -914,7 +930,7 @@ body.lb-open { overflow: hidden; }
     <div class="sec-head" data-reveal>
       <p class="sec-kicker">MATH &amp; ENGLISH · 과목별 맞춤 설계</p>
       <h2 class="sec-title">개념이 성적이 되는 수학,<br>문장이 실력이 되는 영어</h2>
-      <p class="sec-desc">같은 시간을 써도 결과가 달라지는 이유는 설계에 있습니다. 과목을 골라 몬스터의 3단계 학습을 확인해 보세요.</p>
+      <p class="sec-desc">같은 시간을 써도 결과가 달라지는 이유는 설계에 있습니다. 과목을 골라 몬스터의 단계별 학습을 확인해 보세요.</p>
     </div>
     <div class="tabset" data-tabs>
       <div class="tabs" role="tablist" aria-label="과목 선택">
@@ -926,12 +942,18 @@ body.lb-open { overflow: hidden; }
         <article class="track track-dark" data-reveal>
           <p class="tag">MATH · 수학 트랙</p>
           <h3>원리가 쌓이는 수학</h3>
-          <ol class="steps-list">
-            <li><span class="num">01</span><b>원리 개념</b><p>공식만 외우지 않고 ‘왜 그렇게 되는지’를 이해해 개념의 뼈대를 정확히 세웁니다.</p></li>
-            <li><span class="num">02</span><b>유형 정복</b><p>교과서 대표 유형부터 내신·수능 유형까지 반복 적용해 풀이의 흐름을 몸에 익힙니다.</p></li>
-            <li><span class="num">03</span><b>1:1 오답 완전학습</b><p>틀린 문제는 완전히 내 것이 될 때까지 1:1로 다시 짚어 주고 넘어갑니다.</p></li>
+          <p class="track-lead">계산력 강화부터 수능까지, 8단계로 빈틈없이 이어지는 몬스터 수학 커리큘럼입니다.</p>
+          <ol class="steps-list steps-8">
+            <li><span class="num">01</span><b>계산력 강화</b><p>매일 반복하는 연산 훈련으로 계산 속도와 정확도를 높여 문제 풀이의 기본 체력을 만듭니다.</p></li>
+            <li><span class="num">02</span><b>개념 철저</b><p>공식만 외우지 않고 ‘왜 그렇게 되는지’를 이해해 개념의 뼈대를 정확히 세웁니다.</p></li>
+            <li><span class="num">03</span><b>철저한 복습 관리</b><p>틀린 문제는 완전히 내 것이 될 때까지 1:1 오답 완전학습으로 다시 짚어 주고 넘어갑니다.</p></li>
+            <li><span class="num">04</span><b>방대한 문제 풀이</b><p>교과서 대표 유형부터 내신·수능 유형까지 충분한 문제량으로 풀이의 흐름을 몸에 익힙니다.</p></li>
+            <li><span class="num">05</span><b>서술형 대비</b><p>풀이 과정을 논리적으로 써 내려가는 서술형 문항을 단계별로 훈련합니다.</p></li>
+            <li><span class="num">06</span><b>심화 문제 학습</b><p>고난도·변별력 문항에 도전하며 사고력을 키워 상위권 실력을 완성합니다.</p></li>
+            <li><span class="num">07</span><b>완벽한 내신 대비</b><p>학교별 출제 경향과 기출을 분석해 내신 실전 감각을 높이고 빈틈을 줄입니다.</p></li>
+            <li><span class="num">08</span><b>수능까지 연결</b><p>내신에서 다진 실력을 모의고사·수능 실전으로 연결해 목표 대학까지 이어 갑니다.</p></li>
           </ol>
-          <p class="flow">원리 개념<i>→</i>유형 정복<i>→</i>1:1 오답 완전학습</p>
+          <p class="flow">계산력 강화<i>→</i>개념 철저<i>→</i>철저한 복습 관리<i>→</i>방대한 문제 풀이<i>→</i>서술형 대비<i>→</i>심화 문제 학습<i>→</i>완벽한 내신 대비<i>→</i>수능까지 연결</p>
         </article>
       </div>
 

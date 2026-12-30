@@ -384,6 +384,8 @@ ul { padding: 0; list-style: none; }
   var sumMemo = document.getElementById('sumMemo');
   var sumMemoRow = document.getElementById('sumMemoRow');
   var SUBMIT_LABEL = '예약 신청하기';
+  /* 예약 접수 백엔드: Google Apps Script 웹앱 (몬스터영수학원 예약폼 메일발송 v1) */
+  var RESERVE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx6_rTmi3MXwtndgMYGzSTRb81Cwq144aFukFZsTJNHvVvtriI6udp9DZPSAhZnZ80k/exec';
 
   /* 연락처 자동 하이픈 */
   rfPhone.addEventListener('input', function () {
@@ -421,19 +423,15 @@ ul { padding: 0; list-style: none; }
     if (!rfAgree.checked) { rfConsent.classList.add('is-invalid'); showError('개인정보 수집·이용에 동의해 주셔야 예약이 접수됩니다.', rfAgree); return; }
 
     var payload = {
-      _subject: '[몬스터영수학원] 새 1:1 레벨테스트 예약 신청',
-      _template: 'table',
-      _captcha: 'false',
       _honey: rfHoney ? rfHoney.value : '',
-      '신청 경로': '온라인 레벨테스트 예약 페이지 (reserve.html)',
-      '신청 시각': new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }),
-      '학생 이름': name,
-      '학년': gradeEl.value,
-      '관심 과목': subjectEl.value,
-      '보호자 연락처': phone,
-      '희망 방문 요일·시간대': when || '상담 후 조율',
-      '요청 메모': memo || '(없음)',
-      '개인정보 수집·이용 동의': '동의함'
+      source: '온라인 레벨테스트 예약 페이지 (reserve.html)',
+      submittedAt: new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }),
+      name: name,
+      grade: gradeEl.value,
+      subject: subjectEl.value,
+      phone: phone,
+      when: when || '상담 후 조율',
+      memo: memo || '(없음)'
     };
 
     rfSubmit.disabled = true;
@@ -441,16 +439,21 @@ ul { padding: 0; list-style: none; }
     rfSubmit.setAttribute('aria-busy', 'true');
     rfSubmitTxt.textContent = '신청 접수 중...';
 
-    fetch('https://formsubmit.co/ajax/mathmonster7@naver.com', {
+    /* text/plain + JSON 문자열 본문: CORS 사전 요청(preflight) 없이 Apps Script doPost 로 바로 전달 */
+    var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+
+    fetch(RESERVE_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; });
       })
       .then(function (r) {
-        var ok = r.ok && (r.data.success === true || r.data.success === 'true' || typeof r.data.success === 'undefined');
+        var ok = r.ok && !!r.data && r.data.success === true;
         if (!ok) throw new Error((r.data && r.data.message) || 'send failed');
 
         sumName.textContent = name;
@@ -473,6 +476,7 @@ ul { padding: 0; list-style: none; }
         rfErr.hidden = false;
       })
       .then(function () {
+        if (timer) clearTimeout(timer);
         rfSubmit.disabled = false;
         rfSubmit.classList.remove('is-loading');
         rfSubmit.removeAttribute('aria-busy');
